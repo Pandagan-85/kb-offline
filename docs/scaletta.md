@@ -22,9 +22,9 @@ Un blocco alla volta, in ordine. Dopo il blocco 4 il sistema è già utile in un
 
 ## Blocco 3: PC, solo enciclopedia
 
-- [ ] Controllo dei dischi con `lsblk`
-- [ ] Passi 1, 2 e 3 del [README](../README.md)
-- [ ] Avvio dei download grandi, da lasciare andare di notte
+- [x] Controllo dei dischi con `lsblk`
+- [x] Passi 1, 2 e 3 del [README](../README.md)
+- [x] Avvio dei download grandi, da lasciare andare di notte
 
 **Finito quando** Kiwix si apre su `localhost:8090`.
 
@@ -40,9 +40,11 @@ Un blocco alla volta, in ordine. Dopo il blocco 4 il sistema è già utile in un
 
 ## Blocco 5: AI sul PC
 
-- [ ] Ollama e modello (passo 4 del README)
-- [ ] Collegamento agli archivi (passo 5 del README)
+- [x] Ollama e modello (passo 4 del README)
+- [x] Collegamento agli archivi (passo 5 del README)
 - [ ] Prova offline (passo 6 del README)
+- [ ] Manuali PDF in **Conoscenza** di Open WebUI, per farli leggere al modello
+- [ ] Scelta tra un agente già esistente e uno su misura, per le domande colloquiali
 
 **Finito quando** il modello cita un articolo vero con la rete staccata.
 

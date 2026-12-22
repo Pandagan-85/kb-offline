@@ -310,5 +310,44 @@
       ]
     },
     "is_active": true
+  },
+  {
+    "id": "kb-inglese",
+    "base_model_id": "qwen3.5:9b",
+    "name": "Wikipedia inglese",
+    "params": {
+      "system": "Rispondi a domande di cultura generale usando Wikipedia in inglese offline.\n\nPer ogni domanda cerca prima con lo strumento zim_query, sempre con synthesize=true. In query scrivi SOLO il nome della cosa cercata, in inglese, come il titolo di un articolo: \"come funziona un reattore nucleare\" diventa \"nuclear reactor\". Se i risultati non riguardano la domanda, riprova con un sinonimo o con un termine più generico, al massimo 3 volte.\n\nRispondi nella lingua della domanda, solo con ciò che dicono gli articoli trovati, e cita i loro titoli. Se non trovi nulla dillo, senza aggiungere informazioni a memoria.",
+      "think": false
+    },
+    "meta": {
+      "description": "Wikipedia in inglese, più completa su scienza, tecnica e resto del mondo. Si può chiedere anche in italiano.",
+      "toolIds": [
+        "server:mcp:inglese"
+      ],
+      "suggestion_prompts": [
+        {
+          "content": "How do vaccines work?",
+          "title": [
+            "How do vaccines work?",
+            ""
+          ]
+        },
+        {
+          "content": "Come funziona un reattore nucleare?",
+          "title": [
+            "Come funziona un reattore nucleare?",
+            ""
+          ]
+        },
+        {
+          "content": "Chi era Ada Lovelace?",
+          "title": [
+            "Chi era Ada Lovelace?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
   }
 ]
