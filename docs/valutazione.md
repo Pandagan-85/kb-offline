@@ -58,7 +58,7 @@ Va fatta prima di scegliere tra openzim-mcp, Zimi e un agente su misura, altrime
 - Una domanda si scarta solo per motivi decisi prima, per esempio perché superata, e si sostituisce con la successiva estratta. Mai perché il sistema la sbaglia.
 - Ricerca e risposta hanno voti separati.
 - I link si controllano in automatico, le risposte si leggono a campione. Il modello non giudica se stesso.
-- La CI resta leggera: su GitHub non ci sono né la GPU né gli archivi. Da aggiungere solo un controllo su `assistenti.json`.
+- La CI resta leggera: su GitHub non ci sono né la GPU né gli archivi. Controlla però che ogni argomento abbia il suo assistente, configurato bene.
 
 Da dove prendere le domande:
 

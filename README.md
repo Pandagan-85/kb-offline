@@ -47,6 +47,7 @@ Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono so
 | Documento | Contenuto |
 | --- | --- |
 | [Scaletta](docs/scaletta.md) | Tutti i passi, un blocco alla volta |
+| [Personalizzare](docs/personalizzare.md) | Aggiungere archivi, argomenti, assistenti e strumenti |
 | [Valutazione](docs/valutazione.md) | Quanto sono affidabili le risposte e come si misura |
 | [Da valutare](docs/da-valutare.md) | Archivi e strumenti rimandati |
 | [Telefono Android](docs/android.md) | Archivi e mappe sul telefono |
