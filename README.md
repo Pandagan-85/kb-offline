@@ -231,6 +231,8 @@ python3 prove/valuta.py --modello qwen3.5:4b
 
 Conviene rilanciarle dopo aver cambiato modello, prompt o archivi. Il controllo automatico guarda solo se la fonte giusta è stata trovata e citata: le risposte vanno lette a mano in `prove/risultati/`.
 
+Per ora le domande riguardano solo l'argomento Salute. Il piano per estenderle agli altri è in [da valutare](docs/da-valutare.md#suite-di-valutazione).
+
 ## 6. Prova offline
 
 1. Usare tutto una volta online, così Open WebUI scarica i modelli ausiliari.
