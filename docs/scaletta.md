@@ -26,7 +26,7 @@ Un blocco alla volta, in ordine. Dopo il blocco 4 il sistema è già utile in un
 - [ ] Passi 1, 2 e 3 del [README](../README.md)
 - [ ] Avvio dei download grandi, da lasciare andare di notte
 
-**Finito quando** Kiwix si apre su `localhost:8080`.
+**Finito quando** Kiwix si apre su `localhost:8090`.
 
 ## Blocco 4: SSD, e-ink ed energia
 
@@ -56,5 +56,5 @@ Un blocco alla volta, in ordine. Dopo il blocco 4 il sistema è già utile in un
 - [ ] Una sera senza rete, usando solo il kit
 - [ ] Un'altra persona trova un articolo da sola
 - [ ] Correzione della guida con ciò che non ha funzionato
-- [ ] Repository resa pubblica
+- [ ] Controllo che nella repository, già pubblica, non ci siano dati personali
 - [ ] Promemoria ogni sei mesi: archivi, dischi, pile e scorte
