@@ -21,6 +21,41 @@ Senza indice di ricerca un archivio si legge in Kiwix, ma il modello non ci trov
 - **Manuali PDF in Conoscenza** di Open WebUI, per far leggere al modello le raccolte `zimgit-*` e `usda-2015`.
 - **[Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad)**: alternativa tutto in uno, riunisce componenti simili, più mappe e corsi. Supporta ufficialmente Ubuntu e Debian, non Fedora.
 
+## Evoluzione: un assistente che sceglie l'argomento
+
+Oggi l'argomento si sceglie a mano dal menu. L'idea è aggiungere un assistente **Chiedi a tutto**, accanto a quelli per argomento, che decide da solo dove cercare:
+
+```text
+domanda
+  └─ regola 112, sempre, prima di tutto il resto
+       └─ scelta dell'argomento, più uno di riserva
+            └─ ricerca
+                 ├─ risultati pertinenti: risposta con le fonti
+                 └─ fuori tema o vuoti: ricerca nell'argomento di riserva
+```
+
+**Come classifica.** Il modello riceve la domanda e l'elenco degli argomenti, ognuno con la descrizione di una riga presa da `assistenti.json`. Può rispondere solo con due nomi di quell'elenco.
+
+Prima prova, dicembre 2026, `qwen3.5:9b`, 0,7 secondi a domanda:
+
+| Domande | Prima scelta giusta | Giusta tra le due |
+| --- | --- | --- |
+| Informatica, estratte a caso | 12 su 12 | 12 su 12 |
+| Salute | 19 su 20 | 19 su 20 |
+| Esempi degli assistenti, tutti gli argomenti | 23 su 30 | 28 su 30 |
+
+"Giusta" vuol dire uguale all'argomento assegnato a mano, che a volte è discutibile. "Quali sono i piatti tipici della Sicilia?" era assegnata a Viaggi e il modello ha scelto Cucina: provate entrambe, Cucina ha trovato la pasta alla Norma e Viaggi niente. Anche Enciclopedia al posto di Wikipedia inglese può andare bene.
+
+Il voto migliore quindi non è "ha scelto l'argomento previsto", ma "nell'argomento scelto si trova la risposta". Gli argomenti diversi da Salute e Informatica hanno solo tre domande ciascuno.
+
+**Da decidere prima di costruirlo:**
+
+- Dove farlo girare: una funzione dentro Open WebUI, da verificare, oppure un programma a parte con LangGraph.
+- Come capire che i risultati sono fuori tema, cioè quando passare alla riserva.
+- Se unire Enciclopedia e Wikipedia inglese quando la domanda è generica.
+
+Scegliere bene l'argomento non basta: in Informatica la scelta è sempre giusta, ma la ricerca trova l'articolo atteso solo 5 volte su 12, vedi [valutazione](valutazione.md#informatica). Vanno migliorate prima ricerca e citazioni.
+
 ## Come decidere
 
 Stesse domande, stesso modello, prima e dopo. Un'alternativa deve trovare più spesso l'articolo giusto senza peggiorare le emergenze. Metodo, risultati e piano sono in [valutazione](valutazione.md).
