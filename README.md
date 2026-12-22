@@ -42,7 +42,7 @@ Gli archivi si scaricano a parte, solo quelli che interessano: vedi il [passo 2]
 
 Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono solo dal PC stesso e si avviano a richiesta, non al boot.
 
-**Da dove iniziare: la [scaletta](docs/scaletta.md).** Altre guide: [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md). Idee per il futuro: [da valutare](docs/da-valutare.md).
+**Da dove iniziare: la [scaletta](docs/scaletta.md).** Altre guide: [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md). Qualità delle risposte: [valutazione](docs/valutazione.md). Idee per il futuro: [da valutare](docs/da-valutare.md).
 
 ## Avanzamento
 
@@ -221,15 +221,11 @@ La riga "Utilizzato ..._zim_query" conferma che la ricerca è avvenuta. Se manca
 
 ### Misurare la qualità
 
-Venti domande di prova, con l'articolo atteso per ciascuna, in [prove/domande.json](prove/domande.json):
-
 ```bash
-python3 prove/valuta.py                 # tutte, con qwen3.5:9b
-python3 prove/valuta.py --id 1,9,18     # solo alcune
-python3 prove/valuta.py --modello qwen3.5:4b
+python3 prove/valuta.py
 ```
 
-Conviene rilanciarle dopo aver cambiato modello, prompt o archivi. Il controllo automatico guarda solo se la fonte giusta è stata trovata e citata: le risposte vanno lette a mano in `prove/risultati/`.
+Venti domande di prova sull'argomento Salute, da rilanciare dopo aver cambiato modello, prompt o archivi. Metodo, risultati e piano per gli altri argomenti: [valutazione](docs/valutazione.md).
 
 ## 6. Prova offline
 

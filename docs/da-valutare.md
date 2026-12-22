@@ -22,4 +22,4 @@ Senza indice di ricerca un archivio si legge in Kiwix, ma il modello non ci trov
 
 ## Come decidere
 
-Stesse domande, stesso modello, prima e dopo, con `prove/valuta.py`. Oggi l'assistente Salute trova l'articolo giusto in 8 domande colloquiali nuove su 12: un'alternativa deve fare meglio di così, senza peggiorare le emergenze.
+Stesse domande, stesso modello, prima e dopo. Un'alternativa deve trovare più spesso l'articolo giusto senza peggiorare le emergenze. Metodo, risultati e piano sono in [valutazione](valutazione.md).
