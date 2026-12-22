@@ -43,12 +43,25 @@ for nome in argomenti:
             errori.append(f"assistenti.json: manca '{testo}' nel prompt di kb-{nome}")
 errori += [f"assistenti.json: {i} non ha un argomento" for i in assistenti]
 
+
+def ancore(file):
+    """Titoli di un file, nella forma usata da GitHub nei collegamenti."""
+    testo = re.sub(r"(?s)```.*?```", "", file.read_text())
+    titoli = re.findall(r"(?m)^#+ (.+)$", testo)
+    return {re.sub(r"[^\w\- ]", "", t.lower()).strip().replace(" ", "-") for t in titoli}
+
+
 for file in [RADICE / "README.md", *RADICE.glob("docs/*.md"), *RADICE.glob("prove/*.md")]:
     testo = re.sub(r"(?s)```.*?```", "", file.read_text())
     for link in re.findall(r"\]\(([^)\s]+)\)", testo):
         percorso = link.split("#")[0]
-        if percorso and "://" not in link and not (file.parent / percorso).exists():
+        if "://" in link:
+            continue
+        meta = file.parent / percorso if percorso else file
+        if not meta.exists():
             errori.append(f"{file.name}: collegamento rotto a {link}")
+        elif "#" in link and link.split("#")[1] not in ancore(meta):
+            errori.append(f"{file.name}: titolo inesistente in {link}")
 
 print("\n".join(errori) or "Tutto a posto")
 sys.exit(bool(errori))

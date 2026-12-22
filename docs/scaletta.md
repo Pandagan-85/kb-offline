@@ -14,7 +14,7 @@ Un blocco alla volta, in ordine. Dopo il blocco 3 gli archivi si consultano già
 ## Blocco 2: PC, solo enciclopedia
 
 - [x] Controllo dei dischi con `lsblk`
-- [x] Passi 1, 2 e 3 del [README](../README.md)
+- [x] Passi 1, 2 e 3 dell'[installazione](installazione.md)
 - [x] Avvio dei download grandi, da lasciare andare di notte
 
 **Finito quando** Kiwix si apre su `localhost:8090`.
@@ -31,9 +31,9 @@ Un blocco alla volta, in ordine. Dopo il blocco 3 gli archivi si consultano già
 
 ## Blocco 4: AI sul PC
 
-- [x] Ollama e modello (passo 4 del README)
-- [x] Collegamento agli archivi (passo 5 del README)
-- [x] Prova offline (passo 6 del README)
+- [x] Ollama e modello (passo 4 dell'installazione)
+- [x] Collegamento agli archivi (passo 5 dell'installazione)
+- [x] Prova offline (passo 6 dell'installazione)
 - [ ] Manuali PDF in **Conoscenza** di Open WebUI, per farli leggere al modello
 - [ ] Domande di prova su tutti gli argomenti: vedi [valutazione](valutazione.md)
 - [ ] Scelta tra Zimi, un agente su misura o nessuno dei due: vedi [da valutare](da-valutare.md)

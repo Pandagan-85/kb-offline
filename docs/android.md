@@ -1,5 +1,7 @@
 # Copia d'emergenza su Android
 
+> Guida non ancora provata: i passi vengono dalla documentazione dei singoli strumenti.
+
 Su Android si usano app normali al posto dei container. Kiwix è la parte essenziale, l'AI è un'aggiunta. Pensato per un Galaxy Z Fold 8, ma i passi con Kiwix valgono per qualsiasi telefono recente.
 
 ## 1. Enciclopedia e mappe

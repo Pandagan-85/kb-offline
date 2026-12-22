@@ -1,5 +1,7 @@
 # SSD esterni ed e-ink
 
+> Guida non ancora provata: i passi vengono dalla documentazione dei singoli strumenti.
+
 Gli SSD esterni conservano film, libri e la copia di riserva degli archivi. L'e-ink serve a leggere consumando poco. Nessuno dei due ha bisogno del PC acceso.
 
 ## Quale dispositivo per cosa

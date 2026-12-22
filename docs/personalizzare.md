@@ -83,6 +83,10 @@ Scaricarlo con `ollama pull`, sostituire `base_model_id` in tutti gli assistenti
 
 Open WebUI può usare qualsiasi server MCP, non solo gli archivi: si aggiunge in **Integrations** e si collega a un assistente con `meta.toolIds`. Farlo ascoltare solo su `127.0.0.1`. Un modello piccolo sceglie male tra tanti strumenti: meglio pochi per assistente.
 
+## Cosa è stato provato
+
+Provati: aggiunta di un argomento da terminale, download indicando l'argomento, importazione degli assistenti. Non ancora provati: altri server MCP e l'uso quotidiano di Zimi con il modello.
+
 ## Kiwix o Zimi
 
 Oggi si usa Kiwix. [Zimi](https://github.com/epheterson/Zimi) è in prova e legge le stesse cartelle, quindi archivi e argomenti non vanno duplicati. Se un giorno lo sostituisse, cambierebbero solo questi punti:
