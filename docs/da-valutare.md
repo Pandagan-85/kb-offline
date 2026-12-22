@@ -44,7 +44,9 @@ Prima prova, dicembre 2026, `qwen3.5:9b`, 0,7 secondi a domanda:
 | Salute | 19 su 20 | 19 su 20 |
 | Esempi degli assistenti, tutti gli argomenti | 23 su 30 | 28 su 30 |
 
-Gli errori veri sono pochi: una parola come "piatti" o "ricette" porta in Cucina anche quando la domanda riguarda un viaggio o un libro. Altri sono discutibili: Enciclopedia al posto di Wikipedia inglese può andare bene lo stesso. Gli argomenti diversi da Salute e Informatica hanno solo tre domande ciascuno.
+"Giusta" vuol dire uguale all'argomento assegnato a mano, che a volte è discutibile. "Quali sono i piatti tipici della Sicilia?" era assegnata a Viaggi e il modello ha scelto Cucina: provate entrambe, Cucina ha trovato la pasta alla Norma e Viaggi niente. Anche Enciclopedia al posto di Wikipedia inglese può andare bene.
+
+Il voto migliore quindi non è "ha scelto l'argomento previsto", ma "nell'argomento scelto si trova la risposta". Gli argomenti diversi da Salute e Informatica hanno solo tre domande ciascuno.
 
 **Da decidere prima di costruirlo:**
 
