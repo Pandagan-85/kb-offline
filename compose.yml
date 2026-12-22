@@ -1,0 +1,26 @@
+services:
+  kiwix:
+    image: ghcr.io/kiwix/kiwix-serve
+    command: "*.zim"
+    volumes:
+      # "z" permette la lettura con SELinux attivo
+      - "${ZIM_DIR}:/data:ro,z"
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: always
+
+  webui:
+    image: ghcr.io/open-webui/open-webui:main
+    # Rete host: raggiunge Ollama e openzim-mcp su 127.0.0.1
+    network_mode: host
+    environment:
+      HOST: "127.0.0.1"
+      PORT: "3000"
+      OLLAMA_BASE_URL: "http://127.0.0.1:11434"
+      OFFLINE_MODE: "${OFFLINE_MODE:-false}"
+    volumes:
+      - "webui:/app/backend/data"
+    restart: always
+
+volumes:
+  webui:

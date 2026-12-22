@@ -1,0 +1,10 @@
+[Unit]
+Description=OpenZIM MCP
+
+[Service]
+EnvironmentFile=%h/kb/.env
+ExecStart=%h/.local/bin/openzim-mcp --transport http ${ZIM_DIR}
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
