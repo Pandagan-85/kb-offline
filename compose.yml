@@ -4,7 +4,8 @@ services:
   kiwix:
     image: ghcr.io/kiwix/kiwix-serve:4.0.0
     container_name: kb-kiwix
-    command: "*.zim"
+    # Un livello di sottocartelle, una per argomento
+    command: "*/*.zim"
     volumes:
       # "z" permette la lettura con SELinux attivo
       - "${ZIM_DIR}:/data:ro,z"

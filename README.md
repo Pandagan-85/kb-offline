@@ -4,14 +4,39 @@ Wikipedia, manuali e un'AI locale che li consulta, senza Internet. Pensato per F
 
 > **Stato: in prova.** I passi con la casella spuntata sono stati verificati su Fedora con una GPU NVIDIA da 8 GB. Gli altri sono ancora da provare.
 
-## Cosa contiene
+## Cosa si può fare
+
+- **Leggere** enciclopedia, guide, ricette, libri e mappe dal browser, senza rete.
+- **Chiedere** a un'AI che gira sul PC: cerca negli archivi, risponde in italiano e cita gli articoli.
+- **Scegliere l'argomento**: un assistente per tema, già pronto da importare, che cerca solo nei propri archivi.
+- **Accendere solo ciò che serve**, con un comando, e spegnere tutto quando si è finito.
+- **Misurare la qualità** delle risposte con venti domande di prova.
+
+## Argomenti
+
+| Argomento | Archivi | Per esempio |
+| --- | --- | --- |
+| Enciclopedia | Wikipedia in italiano | Come si forma un terremoto? |
+| Salute | Wikipedia medicina, farmaci | Mi esce sangue dal naso, cosa faccio? |
+| Casa e riparazioni | iFixit, Low-tech Magazine | Come si sostituisce la batteria di un telefono? |
+| Cucina | Ricette e domande di cucina, in inglese | Hai una ricetta con le lenticchie? |
+| Emergenza | ScoutWiki, manuali su acqua e nodi | Come si accende un fuoco da campo? |
+| Viaggi | Wikivoyage, mappa OpenStreetMap d'Europa | Cosa vedere a Cagliari? |
+| Libri | Progetto Gutenberg, Wikibooks | Chi ha scritto Le avventure di Pinocchio? |
+| Dizionari | Wikizionario italiano e inglese | Che cosa vuol dire "bread"? |
+
+Gli archivi si scaricano a parte, solo quelli che interessano: vedi il [passo 2](#2-primo-archivio-zim).
+
+> **Attenzione:** il modello può sbagliare, anche sulla salute. Serve a trovare l'articolo giusto, non sostituisce un medico. In emergenza chiamare il 112.
+
+## Come è fatto
 
 | Componente | A cosa serve | Indirizzo |
 | --- | --- | --- |
 | [Kiwix](https://kiwix.org) | Legge e cerca negli archivi ZIM | `localhost:8090` |
 | [Ollama](https://ollama.com) | Esegue il modello AI | `localhost:11434` |
 | [Open WebUI](https://docs.openwebui.com) | Interfaccia di chat | `localhost:3001` |
-| [openzim-mcp](https://github.com/cameronrye/openzim-mcp) | Fa cercare il modello negli ZIM | `localhost:8000` |
+| [openzim-mcp](https://github.com/cameronrye/openzim-mcp) | Fa cercare il modello negli ZIM, un servizio per argomento | `localhost:8001`-`8008` |
 
 Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono solo dal PC stesso e si avviano a richiesta, non al boot.
 
@@ -35,10 +60,17 @@ Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono so
 Dopo aver completato i passi 1-5:
 
 ```bash
-~/kb/scripts/kb.sh start    # avvia tutto e controlla
-~/kb/scripts/kb.sh status   # controlla soltanto
-~/kb/scripts/kb.sh stop     # ferma tutto
+~/kb/scripts/kb.sh start                 # avvia tutto e controlla
+~/kb/scripts/kb.sh start salute cucina   # solo questi argomenti, gli altri si spengono
+~/kb/scripts/kb.sh status                # controlla soltanto
+~/kb/scripts/kb.sh stop                  # ferma tutto
 ```
+
+Nella chat basta scegliere l'assistente dal menu dei modelli: Salute, Cucina, Casa e così via. Ognuno cerca solo nei propri archivi. Kiwix mostra sempre tutti gli archivi.
+
+Per consultare enciclopedia, dizionari, libri e mappe **senza AI** basta aprire Kiwix su <http://localhost:8090>: non servono né il modello né la GPU.
+
+Per consultare enciclopedia, dizionari, libri e mappe **senza AI** basta aprire Kiwix su <http://localhost:8090>: non servono né il modello né la GPU.
 
 Può essere chiesta la password, perché Ollama è un servizio di sistema. Se una porta è già occupata, `start` si ferma e lo dice, senza chiudere nulla. Prima di avviare un altro progetto che usa Ollama sulla porta 11434, eseguire `stop`.
 
@@ -65,21 +97,34 @@ Partire da un file **piccolo**, per provare la catena prima dei download grandi.
 
 ```bash
 cd ~/kb
-scripts/scarica-zim.sh https://download.kiwix.org/zim/wikipedia/wikipedia_it_medicine_maxi_2026-10.zim
+scripts/scarica-zim.sh https://download.kiwix.org/zim/wikipedia/wikipedia_it_medicine_maxi_2026-10.zim salute
 ```
+
+L'ultima parola è l'argomento, cioè la sottocartella di `ZIM_DIR` in cui va il file. Gli argomenti sono elencati in [argomenti.conf](argomenti.conf). Un file fuori da queste cartelle non viene visto.
 
 Lo script controlla lo spazio, riprende i download interrotti e verifica lo SHA-256. I nomi dei file cambiano a ogni aggiornamento: se il link non esiste più, cercare quello nuovo su [download.kiwix.org](https://download.kiwix.org/zim/) o nel [catalogo](https://library.kiwix.org).
 
 Dopo la prova, in ordine di priorità (dimensioni di dicembre 2026):
 
-| Archivio | Nome del file | Dimensione |
-| --- | --- | --- |
-| Wikipedia in italiano | `wikipedia_it_all_maxi` | 25 GB |
-| Wikizionario in italiano | `wiktionary_it_all_nopic` | 480 MB |
-| iFixit in italiano | `ifixit_it_all` | 3,4 GB |
-| Progetto Gutenberg, libri in italiano | `gutenberg_it_all` | 0,9 GB |
-| Wikipedia in inglese, senza immagini | `wikipedia_en_all_nopic` | 53 GB |
-| Wikipedia in inglese, con immagini | `wikipedia_en_all_maxi` | 127 GB |
+| Argomento | Archivio | Nome del file | Dimensione |
+| --- | --- | --- | --- |
+| `enciclopedia` | Wikipedia in italiano | `wikipedia_it_all_maxi` | 25 GB |
+| `dizionari` | Wikizionario inglese | `wiktionary_en_all_nopic` | 14 GB |
+| `dizionari` | Wikizionario in italiano | `wiktionary_it_all_nopic` | 480 MB |
+| `salute` | Farmaci, in inglese | `nhs.uk_en_medicines` | 20 MB |
+| `casa` | iFixit in italiano | `ifixit_it_all` | 3,4 GB |
+| `cucina` | Domande e risposte, in inglese | `cooking.stackexchange.com_en_all` | 240 MB |
+| `cucina` | Ricette, in inglese | `based.cooking_en_all`, `foss.cooking_en_all`, `publicdomainrecipes.com_en_all` | 70 MB |
+| `emergenza` | ScoutWiki in italiano | `scoutwiki.org_it_all_maxi` | 20 MB |
+| `viaggi` | Wikivoyage in italiano | `wikivoyage_it_all_maxi` | 0,6 GB |
+| `viaggi` | Mappa OpenStreetMap d'Europa, solo in Kiwix | `maps_en_europe` | 25 GB |
+| `viaggi` | In alternativa, solo l'Italia | `maps_en_italy` | 2,5 GB |
+| `libri` | Progetto Gutenberg in italiano | `gutenberg_it_all` | 0,9 GB |
+| `libri` | Wikibooks in italiano | `wikibooks_it_all_maxi` | 2 GB |
+| facoltativo | Wikipedia in inglese, senza immagini | `wikipedia_en_all_nopic` | 53 GB |
+| facoltativo | Wikipedia in inglese, con immagini | `wikipedia_en_all_maxi` | 127 GB |
+
+Gli archivi `zimgit-*` e `usda-2015` (acqua, nodi, medicina da campo, conserve) sono raccolte di PDF senza indice di ricerca: si leggono in Kiwix, ma il modello non li trova.
 
 ## 3. Kiwix e Open WebUI
 
@@ -127,30 +172,40 @@ Se l'installazione o un download si blocca, interrompere con Ctrl+C e rilanciare
 cd ~/kb
 uv tool install openzim-mcp==3.5.2
 mkdir -p ~/.config/systemd/user
-cp systemd/openzim-mcp.service ~/.config/systemd/user/
+cp systemd/openzim-mcp@.service ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user start openzim-mcp
+scripts/kb.sh start
 ```
 
-In Open WebUI:
+Parte un servizio per ogni argomento che ha almeno un archivio. In Open WebUI:
 
 1. Aprire le impostazioni admin, sezione **Integrations**.
-2. In **Tools**, accanto a **Connectors**, premere **+** e scegliere **MCP**. URL `http://127.0.0.1:8000/mcp`, autenticazione **None**.
-3. Dare un nome al collegamento, per esempio `Archivi offline`, e salvare una sola volta.
-4. Nella chat premere **+** a sinistra del campo di testo, aprire **Strumenti** e accenderlo. Il menu "Abilitazioni" nei controlli a destra è un'altra cosa e resta vuoto.
-5. Nei controlli a destra, incollare come prompt di sistema il testo di [prompt-sistema.txt](prompt-sistema.txt).
+2. In **Tools**, accanto a **Connectors**, premere **+** e scegliere **MCP**, autenticazione **None**. Aggiungere un collegamento per argomento:
 
-Il prompt è importante. Senza, il modello tende a cercare in inglese, e con più di un archivio la ricerca chiede in quale file cercare e non trova nulla.
+| Nome | ID connessione | URL |
+| --- | --- | --- |
+| Enciclopedia | `enciclopedia` | `http://127.0.0.1:8001/mcp` |
+| Salute | `salute` | `http://127.0.0.1:8002/mcp` |
+| Casa | `casa` | `http://127.0.0.1:8003/mcp` |
+| Cucina | `cucina` | `http://127.0.0.1:8004/mcp` |
+| Emergenza | `emergenza` | `http://127.0.0.1:8005/mcp` |
+| Viaggi | `viaggi` | `http://127.0.0.1:8006/mcp` |
+| Libri | `libri` | `http://127.0.0.1:8007/mcp` |
+| Dizionari | `dizionari` | `http://127.0.0.1:8008/mcp` |
 
-Se non si collega, controllare `curl http://127.0.0.1:8000/readyz` e vedere la [documentazione di openzim-mcp](https://cameronrye.github.io/openzim-mcp/docs/).
+3. In **Workspace > Models**, aprire il menu accanto a **+**, scegliere l'importazione e caricare [assistenti.json](assistenti.json).
 
-Per averlo sempre attivo: **Workspace > Models**, modificare il modello, selezionare il collegamento nella riga **Tools** e incollare lì il prompt di sistema.
+L'ID deve essere quello della tabella, perché gli assistenti lo usano per trovare il proprio strumento. Ogni assistente ha già il prompt, lo strumento acceso, una descrizione e alcune domande di esempio. Il ragionamento (`think`) è spento, perché con Ollama 0.40.25 a volte rovina la chiamata allo strumento e la risposta resta vuota. Usano `qwen3.5:9b`: con un altro modello, cambiare `base_model_id` nel file prima di importarlo.
+
+Per usare un argomento senza assistente, nella chat premere **+** a sinistra del campo di testo e accenderlo in **Strumenti**.
+
+Se un argomento non si collega, controllare `scripts/kb.sh status` e vedere la [documentazione di openzim-mcp](https://cameronrye.github.io/openzim-mcp/docs/).
 
 **Funziona se** il modello cita un articolo presente negli archivi. La prima risposta può richiedere più di un minuto, perché il modello si deve caricare.
 
 ![Chat in Open WebUI: il modello usa zim_query e cita l'articolo Ipertensione arteriosa](docs/img/chat-archivi-offline.png)
 
-La riga "Utilizzato archivi-offline_zim_query" conferma che la ricerca è avvenuta. Se manca, il modello sta rispondendo a memoria.
+La riga "Utilizzato ..._zim_query" conferma che la ricerca è avvenuta. Se manca, il modello sta rispondendo a memoria.
 
 ### Misurare la qualità
 

@@ -1,11 +1,23 @@
 #!/usr/bin/env bash
-# Avvia e ferma la knowledge base a richiesta: kb.sh start | stop | status
+# Avvia e ferma la knowledge base a richiesta.
+#   kb.sh start                  tutti gli argomenti che hanno archivi
+#   kb.sh start salute cucina    solo questi, gli altri si spengono
+#   kb.sh stop | status
 set -euo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")/.."
 
 container_attivo() {
   [ "$(podman inspect --format '{{.State.Running}}' "$1" 2>/dev/null)" = "true" ]
+}
+
+# Righe "nome porta" di argomenti.conf, senza commenti
+argomenti() {
+  grep -vE '^[[:space:]]*(#|$)' argomenti.conf
+}
+
+ha_archivi() {
+  [ -n "$(find "$ZIM_DIR/$1" -name '*.zim' -print -quit 2>/dev/null)" ]
 }
 
 # Si ferma se la porta è usata da un programma estraneo. Non chiude nulla.
@@ -26,11 +38,41 @@ avvia() {
   controlla_porta 8090 "Kiwix" container_attivo kb-kiwix
   controlla_porta 3001 "Open WebUI" container_attivo kb-webui
   controlla_porta 11434 "Ollama" systemctl is-active --quiet ollama
-  controlla_porta 8000 "openzim-mcp" systemctl --user is-active --quiet openzim-mcp
+
+  if [ -z "${ZIM_DIR:-}" ]; then
+    # shellcheck disable=SC1091
+    source .env
+  fi
+
+  local nome porta accesi=""
+  for nome in "$@"; do
+    if ! grep -q "^$nome " argomenti.conf; then
+      echo "Argomento sconosciuto: $nome. Disponibili:" "$(argomenti | cut -d' ' -f1 | xargs)" >&2
+      return 2
+    fi
+    if ! ha_archivi "$nome"; then
+      echo "Nessun archivio in $ZIM_DIR/$nome" >&2
+      return 1
+    fi
+  done
+  while read -r nome porta; do
+    if { [ "$#" -eq 0 ] && ha_archivi "$nome"; } || [[ " $* " == *" $nome "* ]]; then
+      controlla_porta "$porta" "$nome" systemctl --user is-active --quiet "openzim-mcp@$nome"
+      accesi="$accesi $nome"
+    fi
+  done < <(argomenti)
 
   systemctl is-active --quiet ollama || systemctl start ollama
-  systemctl --user start openzim-mcp
+  while read -r nome porta; do
+    if [[ " $accesi " == *" $nome "* ]]; then
+      systemctl --user start "openzim-mcp@$nome"
+    else
+      systemctl --user stop "openzim-mcp@$nome"
+    fi
+  done < <(argomenti)
   podman-compose up -d
+  # Kiwix legge l'elenco degli archivi solo all'avvio
+  podman restart kb-kiwix >/dev/null
 
   echo "Attendo i servizi, il primo avvio può richiedere qualche minuto..."
   for _ in $(seq 1 90); do
@@ -44,18 +86,18 @@ avvia() {
 
 ferma() {
   podman-compose stop
-  systemctl --user stop openzim-mcp
+  systemctl --user stop 'openzim-mcp@*'
   if systemctl is-active --quiet ollama; then
     systemctl stop ollama
   fi
 }
 
 case "${1:-}" in
-  start) avvia ;;
+  start) shift; avvia "$@" ;;
   stop) ferma ;;
   status) bash scripts/check.sh ;;
   *)
-    echo "Uso: $0 start | stop | status" >&2
+    echo "Uso: $0 start [argomento...] | stop | status" >&2
     exit 2
     ;;
 esac

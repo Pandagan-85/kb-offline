@@ -16,7 +16,18 @@ check_http() {
 check_http "Kiwix" "http://127.0.0.1:8090/"
 check_http "Open WebUI" "http://127.0.0.1:3001/health"
 check_http "Ollama" "http://127.0.0.1:11434/api/tags"
-# readyz controlla anche che la cartella degli ZIM sia leggibile
-check_http "openzim-mcp" "http://127.0.0.1:8000/readyz"
+
+# Un servizio per argomento. readyz controlla anche che la cartella sia leggibile
+while read -r nome porta; do
+  case "$nome" in ""|"#"*) continue ;; esac
+  if systemctl --user is-active --quiet "openzim-mcp@$nome"; then
+    check_http "Argomento $nome" "http://127.0.0.1:$porta/readyz"
+  elif systemctl --user is-failed --quiet "openzim-mcp@$nome"; then
+    echo "ERRORE  Argomento $nome (journalctl --user -u openzim-mcp@$nome)"
+    failed=1
+  else
+    echo "spento  Argomento $nome"
+  fi
+done < "$(dirname "$(readlink -f "$0")")/../argomenti.conf"
 
 exit "$failed"
