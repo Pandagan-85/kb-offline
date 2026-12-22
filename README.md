@@ -15,7 +15,7 @@ Wikipedia, manuali e un'AI locale che li consulta, senza Internet. Pensato per F
 
 Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono solo dal PC stesso.
 
-Per il telefono c'è la [guida Android](docs/android.md).
+Altre guide: [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md).
 
 ## Avanzamento
 
@@ -26,6 +26,8 @@ Per il telefono c'è la [guida Android](docs/android.md).
 - [ ] 5. Collegamento tra AI e archivi
 - [ ] 6. Prova offline
 - [ ] 7. Backup
+- [ ] 8. Telefono
+- [ ] 9. SSD esterni ed e-ink
 
 ## 1. Pacchetti e cartelle
 
@@ -132,7 +134,7 @@ Evitare i modelli Ollama con `cloud` nel nome e lasciare disattivata la ricerca 
 
 ## 7. Backup
 
-Copiare su un disco esterno:
+Copiare su un disco esterno (vedi [SSD esterni](docs/ssd-eink.md)):
 
 - la cartella degli ZIM
 - i modelli Ollama, di solito in `/usr/share/ollama/.ollama/models`
