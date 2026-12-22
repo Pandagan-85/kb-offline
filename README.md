@@ -16,7 +16,8 @@ Wikipedia, manuali e un'AI locale che li consulta, senza Internet. Pensato per F
 
 | Argomento | Archivi | Per esempio |
 | --- | --- | --- |
-| Enciclopedia | Wikipedia in italiano | Come si forma un terremoto? |
+| Enciclopedia | Wikipedia e Vikidia in italiano | Come si forma un terremoto? |
+| Wikipedia inglese | Wikipedia in inglese, si può chiedere in italiano | Come funziona un reattore nucleare? |
 | Salute | Wikipedia medicina, farmaci | Mi esce sangue dal naso, cosa faccio? |
 | Casa e riparazioni | iFixit, Low-tech Magazine | Come si sostituisce la batteria di un telefono? |
 | Cucina | Ricette e domande di cucina, in inglese | Hai una ricetta con le lenticchie? |
@@ -36,7 +37,7 @@ Gli archivi si scaricano a parte, solo quelli che interessano: vedi il [passo 2]
 | [Kiwix](https://kiwix.org) | Legge e cerca negli archivi ZIM | `localhost:8090` |
 | [Ollama](https://ollama.com) | Esegue il modello AI | `localhost:11434` |
 | [Open WebUI](https://docs.openwebui.com) | Interfaccia di chat | `localhost:3001` |
-| [openzim-mcp](https://github.com/cameronrye/openzim-mcp) | Fa cercare il modello negli ZIM, un servizio per argomento | `localhost:8001`-`8008` |
+| [openzim-mcp](https://github.com/cameronrye/openzim-mcp) | Fa cercare il modello negli ZIM, un servizio per argomento | `localhost:8001`-`8009` |
 
 Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono solo dal PC stesso e si avviano a richiesta, non al boot.
 
@@ -121,8 +122,11 @@ Dopo la prova, in ordine di priorità (dimensioni di dicembre 2026):
 | `viaggi` | In alternativa, solo l'Italia | `maps_en_italy` | 2,5 GB |
 | `libri` | Progetto Gutenberg in italiano | `gutenberg_it_all` | 0,9 GB |
 | `libri` | Wikibooks in italiano | `wikibooks_it_all_maxi` | 2 GB |
-| facoltativo | Wikipedia in inglese, senza immagini | `wikipedia_en_all_nopic` | 53 GB |
-| facoltativo | Wikipedia in inglese, con immagini | `wikipedia_en_all_maxi` | 127 GB |
+| `enciclopedia` | Vikidia, per ragazzi | `vikidia_it_all_maxi` | 0,1 GB |
+| `inglese` | Wikipedia in inglese, con immagini | `wikipedia_en_all_maxi` | 127 GB |
+| `inglese` | In alternativa, senza immagini | `wikipedia_en_all_nopic` | 53 GB |
+
+Tutti insieme sono circa 200 GB: conviene lasciarli scaricare di notte, con la sospensione del PC disattivata.
 
 Gli archivi `zimgit-*` e `usda-2015` (acqua, nodi, medicina da campo, conserve) sono raccolte di PDF senza indice di ricerca: si leggono in Kiwix, ma il modello non li trova.
 
@@ -192,6 +196,7 @@ Parte un servizio per ogni argomento che ha almeno un archivio. In Open WebUI:
 | Viaggi | `viaggi` | `http://127.0.0.1:8006/mcp` |
 | Libri | `libri` | `http://127.0.0.1:8007/mcp` |
 | Dizionari | `dizionari` | `http://127.0.0.1:8008/mcp` |
+| Wikipedia inglese | `inglese` | `http://127.0.0.1:8009/mcp` |
 
 3. In **Workspace > Models**, aprire il menu accanto a **+**, scegliere l'importazione e caricare [assistenti.json](assistenti.json).
 
