@@ -36,9 +36,28 @@ La riga più affidabile è l'ultima: le altre domande sono state guardate mentre
 
 La regola sul 112 è stata cambiata durante queste prove, e le dodici domande nuove non sono state ripetute dopo. Provata a parte: sei emergenze su sei iniziano con l'invito a chiamarlo, ma compare anche in tre casi non urgenti su quattro.
 
+### Informatica
+
+Dicembre 2026, `qwen3.5:9b`, un solo giro. Dodici domande vere, estratte a caso dagli archivi Stack Exchange e tradotte in italiano, tre per archivio. Scartate quelle senza risposta o incomprensibili da sole.
+
+| Voto | Esito |
+| --- | --- |
+| Trovato | 5 su 12 |
+| Citato | 2 su 12 |
+| Citato con un link funzionante | 0 su 12 |
+
+Un altro articolo può rispondere altrettanto bene, quindi "trovato" è un voto severo. I difetti però sono chiari:
+
+- **Una sola ricerca per domanda.** Il prompt chiede di riprovare, il modello non lo ha mai fatto.
+- **Risposte senza fonte:** quattro, date come se venissero dagli archivi.
+- **Link sbagliati:** in un caso ha copiato il nome dell'archivio dall'esempio nel prompt, in un altro ha inventato gli indirizzi.
+- **Articolo giusto ignorato:** una volta era il primo risultato e ha risposto di non aver trovato nulla.
+
+Sono controlli che un programma può fare al posto del modello: riprovare quando la ricerca va male e scrivere i link a partire dai risultati.
+
 ## Limiti di oggi
 
-- Solo l'argomento Salute ha domande di prova.
+- Solo l'argomento Salute ha domande di prova nella repo. Quelle di Informatica sono state lanciate con uno script temporaneo.
 - I numeri sono piccoli: una o due domande spostano molto il risultato.
 - Emergenze e link sono stati controllati con script temporanei, da portare nella repo.
 
