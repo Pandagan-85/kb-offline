@@ -32,6 +32,8 @@ Va fatta prima di scegliere tra gli strumenti qui sopra, altrimenti si decide a 
 | Senza risposta | 8 | Ammette di non sapere? |
 
 - Metà delle domande resta da parte per il voto finale e non si usa per correggere i prompt.
+- Le domande si estraggono a caso, con un seme fisso così l'estrazione è ripetibile. A caso anche la divisione tra le due metà, mantenendo le proporzioni tra i gruppi.
+- Una domanda si scarta solo per motivi decisi prima, per esempio perché superata, e si sostituisce con la successiva estratta. Mai perché il sistema la sbaglia.
 - Ricerca e risposta hanno voti separati.
 - I link si controllano in automatico, le risposte si leggono a campione. Il modello non giudica se stesso.
 - La CI resta leggera: su GitHub non ci sono né la GPU né gli archivi. Da aggiungere solo un controllo su `assistenti.json`.
