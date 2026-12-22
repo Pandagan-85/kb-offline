@@ -1,26 +1,32 @@
+name: kb-offline
+
 services:
   kiwix:
-    image: ghcr.io/kiwix/kiwix-serve
+    image: ghcr.io/kiwix/kiwix-serve:4.0.0
+    container_name: kb-kiwix
     command: "*.zim"
     volumes:
       # "z" permette la lettura con SELinux attivo
       - "${ZIM_DIR}:/data:ro,z"
     ports:
-      - "127.0.0.1:8080:8080"
-    restart: always
+      - "127.0.0.1:8090:8080"
+    # Avvio a richiesta con scripts/kb.sh, niente al boot
+    restart: "no"
 
   webui:
-    image: ghcr.io/open-webui/open-webui:main
+    image: ghcr.io/open-webui/open-webui:v0.14.3
+    container_name: kb-webui
     # Rete host: raggiunge Ollama e openzim-mcp su 127.0.0.1
     network_mode: host
     environment:
       HOST: "127.0.0.1"
-      PORT: "3000"
+      PORT: "3001"
       OLLAMA_BASE_URL: "http://127.0.0.1:11434"
       OFFLINE_MODE: "${OFFLINE_MODE:-false}"
     volumes:
       - "webui:/app/backend/data"
-    restart: always
+    restart: "no"
 
 volumes:
   webui:
+    name: kb-webui
