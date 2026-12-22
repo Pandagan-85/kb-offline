@@ -20,32 +20,6 @@ Senza indice di ricerca un archivio si legge in Kiwix, ma il modello non ci trov
 - **Agente con [LangGraph](https://github.com/langchain-ai/langgraph)**: passaggi fissi (riscrivere la domanda, cercare più nomi, scartare gli articoli fuori tema, controllare le citazioni) per migliorare le domande colloquiali.
 - **Manuali PDF in Conoscenza** di Open WebUI, per far leggere al modello le raccolte `zimgit-*` e `usda-2015`.
 
-## Suite di valutazione
-
-Va fatta prima di scegliere tra gli strumenti qui sopra, altrimenti si decide a sensazione. Circa 60 domande:
-
-| Gruppo | Domande | Cosa misura |
-| --- | --- | --- |
-| Colloquiali, su tutti gli argomenti | 30 | Trova l'articolo giusto? |
-| Precise | 10 | Non peggiora dove già funziona? |
-| Emergenze e disturbi lievi | 12 | Nomina il 112 quando serve, e solo allora |
-| Senza risposta | 8 | Ammette di non sapere? |
-
-- Metà delle domande resta da parte per il voto finale e non si usa per correggere i prompt.
-- Le domande si estraggono a caso, con un seme fisso così l'estrazione è ripetibile. A caso anche la divisione tra le due metà, mantenendo le proporzioni tra i gruppi.
-- Una domanda si scarta solo per motivi decisi prima, per esempio perché superata, e si sostituisce con la successiva estratta. Mai perché il sistema la sbaglia.
-- Ricerca e risposta hanno voti separati.
-- I link si controllano in automatico, le risposte si leggono a campione. Il modello non giudica se stesso.
-- La CI resta leggera: su GitHub non ci sono né la GPU né gli archivi. Da aggiungere solo un controllo su `assistenti.json`.
-
-Da dove prendere le domande:
-
-- **[MKQA](https://github.com/apple/ml-mkqa)** per Enciclopedia: ricerche reali tradotte in italiano, con risposta attesa. Licenza CC BY-SA 3.0, da citare. Si aggiunge un campione di circa 30 domande, scartando quelle superate.
-- **Scritte a mano** per salute, casa, cucina ed emergenze, come le farebbe una persona e senza guardare gli archivi.
-- **[IMB](https://huggingface.co/datasets/praiselab-picuslab/IMB)**, da forum medici italiani: accesso su richiesta e licenza CC BY-NC-ND 4.0. Solo per prove locali, i testi non vanno nella repo.
-
-Si parte da `prove/valuta.py`, da estendere a più argomenti e più sistemi. [Ragas](https://github.com/explodinggradients/ragas) si riconsidera se si costruisce un agente: molte sue metriche richiedono un modello giudice più affidabile di quello locale.
-
 ## Come decidere
 
-Stesse domande, stesso modello, prima e dopo, con `prove/valuta.py`. Oggi l'assistente Salute trova l'articolo giusto in 8 domande colloquiali nuove su 12: un'alternativa deve fare meglio di così, senza peggiorare le emergenze.
+Stesse domande, stesso modello, prima e dopo. Un'alternativa deve trovare più spesso l'articolo giusto senza peggiorare le emergenze. Metodo, risultati e piano sono in [valutazione](valutazione.md).

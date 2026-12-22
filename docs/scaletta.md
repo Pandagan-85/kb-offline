@@ -35,7 +35,7 @@ Un blocco alla volta, in ordine. Dopo il blocco 3 gli archivi si consultano già
 - [x] Collegamento agli archivi (passo 5 del README)
 - [x] Prova offline (passo 6 del README)
 - [ ] Manuali PDF in **Conoscenza** di Open WebUI, per farli leggere al modello
-- [ ] Domande di prova su tutti gli argomenti: vedi [suite di valutazione](da-valutare.md#suite-di-valutazione)
+- [ ] Domande di prova su tutti gli argomenti: vedi [valutazione](valutazione.md)
 - [ ] Scelta tra Zimi, un agente su misura o nessuno dei due: vedi [da valutare](da-valutare.md)
 
 **Finito quando** il modello cita un articolo vero con la rete staccata.
