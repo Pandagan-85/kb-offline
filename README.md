@@ -41,7 +41,7 @@ Gli archivi si scaricano a parte, solo quelli che interessano: vedi il [passo 2]
 
 Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono solo dal PC stesso e si avviano a richiesta, non al boot.
 
-**Da dove iniziare: la [scaletta](docs/scaletta.md).** Altre guide: [kit d'emergenza](docs/kit-emergenza.md), [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md).
+**Da dove iniziare: la [scaletta](docs/scaletta.md).** Altre guide: [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md).
 
 ## Avanzamento
 
@@ -50,11 +50,10 @@ Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono so
 - [x] 3. Kiwix e Open WebUI
 - [x] 4. Ollama e modello
 - [x] 5. Collegamento tra AI e archivi
-- [ ] 6. Prova offline
+- [x] 6. Prova offline
 - [ ] 7. Backup
 - [ ] 8. Telefono
 - [ ] 9. SSD esterni ed e-ink
-- [ ] 10. Kit d'emergenza
 
 ## Uso quotidiano
 
@@ -67,7 +66,7 @@ Dopo aver completato i passi 1-5:
 ~/kb/scripts/kb.sh stop                  # ferma tutto
 ```
 
-Nella chat basta scegliere l'assistente dal menu dei modelli: Salute, Cucina, Casa e così via. Ognuno cerca solo nei propri archivi. Kiwix mostra sempre tutti gli archivi.
+Nella chat basta scegliere l'assistente dal menu dei modelli: Salute, Cucina, Casa e così via. Ognuno cerca solo nei propri archivi e cita gli articoli con un link alla copia locale in Kiwix. Kiwix mostra sempre tutti gli archivi.
 
 Per consultare enciclopedia, dizionari, libri e mappe **senza AI** basta aprire Kiwix su <http://localhost:8090>: non servono né il modello né la GPU.
 
