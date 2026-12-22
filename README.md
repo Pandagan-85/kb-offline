@@ -77,6 +77,7 @@ Dopo la prova, in ordine di priorità (dimensioni di dicembre 2026):
 | Wikipedia in italiano | `wikipedia_it_all_maxi` | 25 GB |
 | Wikizionario in italiano | `wiktionary_it_all_nopic` | 480 MB |
 | iFixit in italiano | `ifixit_it_all` | 3,4 GB |
+| Progetto Gutenberg, libri in italiano | `gutenberg_it_all` | 0,9 GB |
 | Wikipedia in inglese, senza immagini | `wikipedia_en_all_nopic` | 53 GB |
 | Wikipedia in inglese, con immagini | `wikipedia_en_all_maxi` | 127 GB |
 
@@ -137,9 +138,9 @@ In Open WebUI:
 2. In **Tools**, accanto a **Connectors**, premere **+** e scegliere **MCP**. URL `http://127.0.0.1:8000/mcp`, autenticazione **None**.
 3. Dare un nome al collegamento, per esempio `Archivi offline`, e salvare una sola volta.
 4. Nella chat premere **+** a sinistra del campo di testo, aprire **Strumenti** e accenderlo. Il menu "Abilitazioni" nei controlli a destra è un'altra cosa e resta vuoto.
-5. Nei controlli a destra, incollare questo prompt di sistema:
+5. Nei controlli a destra, incollare come prompt di sistema il testo di [prompt-sistema.txt](prompt-sistema.txt).
 
-> Cerca sempre negli archivi prima di rispondere. Cita il titolo dell'articolo. Se non trovi nulla, dillo.
+Il prompt è importante. Senza, il modello tende a cercare in inglese, e con più di un archivio la ricerca chiede in quale file cercare e non trova nulla.
 
 Se non si collega, controllare `curl http://127.0.0.1:8000/readyz` e vedere la [documentazione di openzim-mcp](https://cameronrye.github.io/openzim-mcp/docs/).
 
@@ -150,6 +151,18 @@ Per averlo sempre attivo: **Workspace > Models**, modificare il modello, selezio
 ![Chat in Open WebUI: il modello usa zim_query e cita l'articolo Ipertensione arteriosa](docs/img/chat-archivi-offline.png)
 
 La riga "Utilizzato archivi-offline_zim_query" conferma che la ricerca è avvenuta. Se manca, il modello sta rispondendo a memoria.
+
+### Misurare la qualità
+
+Venti domande di prova, con l'articolo atteso per ciascuna, in [prove/domande.json](prove/domande.json):
+
+```bash
+python3 prove/valuta.py                 # tutte, con qwen3.5:9b
+python3 prove/valuta.py --id 1,9,18     # solo alcune
+python3 prove/valuta.py --modello qwen3.5:4b
+```
+
+Conviene rilanciarle dopo aver cambiato modello, prompt o archivi. Il controllo automatico guarda solo se la fonte giusta è stata trovata e citata: le risposte vanno lette a mano in `prove/risultati/`.
 
 ## 6. Prova offline
 

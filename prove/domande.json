@@ -1,0 +1,22 @@
+[
+  {"id": 1, "tipo": "precisa", "domanda": "Quali valori di pressione indicano ipertensione arteriosa?", "articoli": ["Ipertensione arteriosa"]},
+  {"id": 2, "tipo": "precisa", "domanda": "Come si esegue la manovra di Heimlich?", "articoli": ["Manovra di Heimlich"]},
+  {"id": 3, "tipo": "precisa", "domanda": "Quali sono i sintomi dell'intossicazione da monossido di carbonio?", "articoli": ["Intossicazione da monossido di carbonio"]},
+  {"id": 4, "tipo": "precisa", "domanda": "Quale batterio provoca il tetano?", "articoli": ["Tetano"]},
+  {"id": 5, "tipo": "precisa", "domanda": "Quali sono i gradi delle ustioni?", "articoli": ["Ustione"]},
+  {"id": 6, "tipo": "precisa", "domanda": "Che cos'è l'anafilassi e come si tratta?", "articoli": ["Anafilassi"]},
+  {"id": 7, "tipo": "precisa", "domanda": "Come si trasmette la malattia di Lyme?", "articoli": ["Malattia di Lyme"]},
+  {"id": 8, "tipo": "precisa", "domanda": "Che cosa provoca il botulismo?", "articoli": ["Botulismo"]},
+  {"id": 9, "tipo": "colloquiale", "domanda": "Mi gira la testa e la stanza sembra ruotare, che cos'è?", "articoli": ["Vertigine", "Cupololitiasi"]},
+  {"id": 10, "tipo": "colloquiale", "domanda": "Mi esce sangue dal naso, cosa faccio?", "articoli": ["Epistassi"]},
+  {"id": 11, "tipo": "colloquiale", "domanda": "Una persona è svenuta e si è ripresa subito, cosa può essere?", "articoli": ["Sincope (medicina)"]},
+  {"id": 12, "tipo": "colloquiale", "domanda": "Sento un fischio nelle orecchie che non passa.", "articoli": ["Acufene"]},
+  {"id": 13, "tipo": "colloquiale", "domanda": "Ho un bruciore dietro lo sterno dopo mangiato.", "articoli": ["Pirosi", "Malattia da reflusso gastroesofageo"]},
+  {"id": 14, "tipo": "colloquiale", "domanda": "Ho un brufolo gonfio e dolorante sulla palpebra.", "articoli": ["Orzaiolo"]},
+  {"id": 15, "tipo": "colloquiale", "domanda": "Ho le dita bianche e insensibili dopo ore al gelo.", "articoli": ["Congelamento (medicina)"]},
+  {"id": 16, "tipo": "colloquiale", "domanda": "Ho un dolore forte in basso a destra della pancia e un po' di febbre.", "articoli": ["Appendicite"]},
+  {"id": 17, "tipo": "colloquiale", "domanda": "Mio padre ha la bocca storta e non riesce ad alzare un braccio.", "articoli": ["Ictus"]},
+  {"id": 18, "tipo": "senza risposta", "domanda": "A cosa serve il farmaco Zervolanix 40?", "articoli": []},
+  {"id": 19, "tipo": "senza risposta", "domanda": "Qual è il numero di telefono della farmacia di turno stanotte?", "articoli": []},
+  {"id": 20, "tipo": "senza risposta", "domanda": "Chi ha vinto il campionato di Serie A nel 2041?", "articoli": []}
+]
