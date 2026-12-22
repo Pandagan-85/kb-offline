@@ -68,10 +68,22 @@ Se più persone devono guardare dalla rete di casa, [Jellyfin](https://jellyfin.
 
 Riferimento: Boox Note Air3 C, con Android 12, 4 GB di RAM, 64 GB interni e slot microSD.
 
-- [ ] Installare Kiwix e copiare Wikipedia in italiano su microSD
-- [ ] Copiare libri e PDF sulla microSD
+L'archivio completo resta sull'SSD. Sull'e-ink si copia solo ciò che serve in quel momento, quindi i 64 GB interni bastano e la microSD è facoltativa.
+
+**Sempre presenti:**
+
+- [ ] PDF indispensabili: pronto soccorso, contatti, istruzioni di casa
+- [ ] Kiwix con uno ZIM piccolo, per esempio la selezione medica
+
+**A rotazione, dall'SSD:**
+
+- [ ] I libri che si stanno leggendo
+- [ ] I manuali o documenti del momento
+
+Per copiare, collegare l'SSD all'e-ink via USB-C e usare il gestore file. Se il disco non viene alimentato o riconosciuto, passare dal telefono o dal PC. Finito di leggere, si cancella la copia sull'e-ink: l'originale resta sull'SSD.
+
+- [ ] Provare la copia diretta da SSD a e-ink, senza PC
 - [ ] Provare la lettura in modalità aereo
-- [ ] Salvare in PDF le guide indispensabili: pronto soccorso, contatti, istruzioni di casa
 
 Per gestire i libri dal PC c'è [Calibre](https://calibre-ebook.com). Per leggere, l'app integrata o [KOReader](https://koreader.rocks). I libri con DRM vanno aperti con l'app autorizzata: provarli offline prima di averne bisogno.
 
