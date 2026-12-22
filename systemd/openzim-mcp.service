@@ -1,9 +1,0 @@
-# Si avvia con scripts/kb.sh, non va abilitato al boot
-[Unit]
-Description=OpenZIM MCP
-
-[Service]
-EnvironmentFile=%h/kb/.env
-# "simple" espone un solo strumento, adatto ai modelli piccoli
-ExecStart=%h/.local/bin/openzim-mcp --transport http --host 127.0.0.1 --port 8000 --mode simple ${ZIM_DIR}
-Restart=on-failure

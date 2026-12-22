@@ -18,6 +18,14 @@ if [ -z "${ZIM_DIR:-}" ]; then
   # shellcheck disable=SC1091
   source .env
 fi
+# Secondo parametro facoltativo: la sottocartella dell'argomento
+if [ -n "${2:-}" ]; then
+  if ! grep -q "^$2 " "$(dirname "$(readlink -f "$0")")/../argomenti.conf"; then
+    echo "Argomento sconosciuto: $2 (vedi argomenti.conf)" >&2
+    exit 2
+  fi
+  ZIM_DIR="$ZIM_DIR/$2"
+fi
 mkdir -p "$ZIM_DIR"
 
 file="$(basename "$url")"

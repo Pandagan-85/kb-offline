@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fa le domande di prova al modello, che cerca negli archivi, e misura l'esito.
 
-Uso: python3 prove/valuta.py [--modello qwen3.5:9b] [--id 1,9,18]
+Uso: python3 prove/valuta.py [--modello qwen3.5:9b] [--id 1,9,18] [--argomento salute]
 
 Il controllo automatico guarda solo le fonti:
 - cercato: il modello ha usato lo strumento
@@ -18,8 +18,6 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 OLLAMA = "http://127.0.0.1:11434/api/chat"
-MCP = "http://127.0.0.1:8000/mcp"
-PROMPT = (QUI.parent / "prompt-sistema.txt").read_text()
 MAX_GIRI = 6
 
 
@@ -31,8 +29,20 @@ def invia(url, dati, intestazioni=None):
         return r.headers, r.read().decode()
 
 
+def porta(argomento):
+    for riga in (QUI.parent / "argomenti.conf").read_text().splitlines():
+        if riga.split()[:1] == [argomento]:
+            return riga.split()[1]
+    raise SystemExit(f"Argomento sconosciuto: {argomento}")
+
+
 class Archivi:
-    def __init__(self):
+    def __init__(self, argomento):
+        self.url = f"http://127.0.0.1:{porta(argomento)}/mcp"
+        assistenti = json.loads((QUI.parent / "assistenti.json").read_text())
+        self.prompt = next(x["params"]["system"] for x in assistenti
+                           if x["id"] == f"kb-{argomento}")
+        self.prefisso = f"{argomento}_"  # come fa Open WebUI
         self.sessione = None
         self.chiama("initialize", {
             "protocolVersion": "2025-06-18", "capabilities": {},
@@ -40,7 +50,7 @@ class Archivi:
         self.chiama("notifications/initialized", {}, risposta=False)
         elenco = self.chiama("tools/list", {})["result"]["tools"]
         self.strumenti = [{"type": "function", "function": {
-            "name": t["name"], "description": t.get("description", ""),
+            "name": f"{argomento}_{t['name']}", "description": t.get("description", ""),
             "parameters": t["inputSchema"]}} for t in elenco]
 
     def chiama(self, metodo, parametri, risposta=True):
@@ -50,7 +60,7 @@ class Archivi:
         extra = {"Accept": "application/json, text/event-stream"}
         if self.sessione:
             extra["Mcp-Session-Id"] = self.sessione
-        intestazioni, testo = invia(MCP, dati, extra)
+        intestazioni, testo = invia(self.url, dati, extra)
         self.sessione = intestazioni.get("Mcp-Session-Id") or self.sessione
         for riga in testo.splitlines():
             if riga.startswith("data:") and '"id"' in riga:
@@ -58,7 +68,8 @@ class Archivi:
         return json.loads(testo) if testo.startswith("{") else None
 
     def cerca(self, nome, argomenti):
-        r = self.chiama("tools/call", {"name": nome, "arguments": argomenti})
+        r = self.chiama("tools/call", {
+            "name": nome.removeprefix(self.prefisso), "arguments": argomenti})
         pezzi = (r.get("result") or {}).get("content", [])
         return "".join(p.get("text", "") for p in pezzi) or json.dumps(r)
 
@@ -81,7 +92,7 @@ def titoli_trovati(testo):
 
 
 def rispondi(modello, archivi, domanda):
-    messaggi = [{"role": "system", "content": PROMPT},
+    messaggi = [{"role": "system", "content": archivi.prompt},
                 {"role": "user", "content": domanda}]
     ricerche = []
     for _ in range(MAX_GIRI):
@@ -104,13 +115,14 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--modello", default="qwen3.5:9b")
     a.add_argument("--id", help="solo alcune domande, per esempio 1,9,18")
+    a.add_argument("--argomento", default="salute", help="nome in argomenti.conf")
     a = a.parse_args()
     domande = json.loads((QUI / "domande.json").read_text())
     if a.id:
         scelte = {int(x) for x in a.id.split(",")}
         domande = [d for d in domande if d["id"] in scelte]
 
-    archivi, risultati = Archivi(), []
+    archivi, risultati = Archivi(a.argomento), []
     for d in domande:
         inizio = time.time()
         risposta, ricerche = rispondi(a.modello, archivi, d["domanda"])
