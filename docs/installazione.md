@@ -163,7 +163,7 @@ Evitare i modelli Ollama con `cloud` nel nome e lasciare disattivata la ricerca 
 Copiare su un disco esterno (vedi [SSD esterni](ssd-eink.md)):
 
 - la cartella degli ZIM
-- i modelli Ollama, di solito in `/usr/share/ollama/.ollama/models`
+- i modelli Ollama, di solito in `/usr/share/ollama/.ollama/models` (serve `sudo`)
 - Ollama stesso: `/usr/local/bin/ollama` e `/usr/local/lib/ollama`
 - le immagini dei container, le chat e gli account di Open WebUI, i pacchetti di openzim-mcp
 
@@ -190,8 +190,8 @@ uv tool install --offline --no-index --find-links openzim-mcp --python 3.12 open
 
 ## Cosa non è ancora provato
 
-- `scripts/kb.sh stop` e l'avvio dopo un riavvio del PC.
-- Il ripristino completo su un altro computer. Provati invece: salvataggio dell'immagine di Kiwix, esportazione e reimportazione del volume di Open WebUI, download dei pacchetti di openzim-mcp e loro reinstallazione senza rete.
-- La copia di Ollama e dei modelli.
+- L'avvio dopo un riavvio del PC. Provati invece spegnimento e riaccensione completi con `kb.sh`, senza effetti sugli altri container.
+- Il ripristino completo su un altro computer. Provati invece: salvataggio dell'immagine di Kiwix, esportazione e reimportazione dei dati di Open WebUI a servizi fermi, download dei pacchetti di openzim-mcp e loro reinstallazione senza rete.
+- Il salvataggio dell'immagine di Open WebUI e la copia di Ollama e dei modelli.
 - I modelli consigliati per GPU da 16 e 24 GB.
 - L'installazione da zero, dall'inizio alla fine, su un sistema pulito.
