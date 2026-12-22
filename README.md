@@ -42,7 +42,16 @@ Gli archivi si scaricano a parte, solo quelli che interessano: vedi il [passo 2]
 
 Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono solo dal PC stesso e si avviano a richiesta, non al boot.
 
-**Da dove iniziare: la [scaletta](docs/scaletta.md).** Altre guide: [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md). Qualità delle risposte: [valutazione](docs/valutazione.md). Idee per il futuro: [da valutare](docs/da-valutare.md).
+**Da dove iniziare: la [scaletta](docs/scaletta.md).**
+
+| Documento | Contenuto |
+| --- | --- |
+| [Scaletta](docs/scaletta.md) | Tutti i passi, un blocco alla volta |
+| [Personalizzare](docs/personalizzare.md) | Aggiungere archivi, argomenti, assistenti e strumenti |
+| [Valutazione](docs/valutazione.md) | Quanto sono affidabili le risposte e come si misura |
+| [Da valutare](docs/da-valutare.md) | Archivi e strumenti rimandati |
+| [Telefono Android](docs/android.md) | Archivi e mappe sul telefono |
+| [SSD ed e-ink](docs/ssd-eink.md) | Copie su disco e lettura su e-ink |
 
 ## Avanzamento
 
@@ -55,6 +64,16 @@ Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono so
 - [ ] 7. Backup
 - [ ] 8. Telefono
 - [ ] 9. SSD esterni ed e-ink
+
+Prossimi passi:
+
+- [x] Archivi divisi per argomento, con un assistente ciascuno
+- [x] Prime venti domande di prova, su Salute
+- [ ] Download completi: Wikipedia in italiano e in inglese, Wikizionario inglese, mappa d'Europa
+- [ ] Mappe provate senza rete
+- [ ] [Valutazione](docs/valutazione.md) su tutti gli argomenti, con domande estratte a caso
+- [ ] Confronto tra openzim-mcp e Zimi, poi scelta se costruire un [agente](docs/da-valutare.md#strumenti)
+- [ ] Manuali PDF consultabili dall'AI
 
 ## Uso quotidiano
 

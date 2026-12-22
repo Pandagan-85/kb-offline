@@ -20,6 +20,29 @@ for d in domande:
     if bool(d["articoli"]) == (d["tipo"] == "senza risposta"):
         errori.append(f"domande.json: articoli e tipo non coerenti nella domanda {d['id']}")
 
+argomenti = {}
+for riga in (RADICE / "argomenti.conf").read_text().splitlines():
+    if riga.strip() and not riga.startswith("#"):
+        nome, porta = riga.split()
+        if nome in argomenti or porta in argomenti.values():
+            errori.append(f"argomenti.conf: nome o porta ripetuti in '{riga}'")
+        argomenti[nome] = porta
+
+assistenti = {a["id"]: a for a in json.loads((RADICE / "assistenti.json").read_text())}
+for nome in argomenti:
+    a = assistenti.pop(f"kb-{nome}", None)
+    if a is None:
+        errori.append(f"assistenti.json: manca kb-{nome}")
+        continue
+    if a["meta"].get("toolIds") != [f"server:mcp:{nome}"]:
+        errori.append(f"assistenti.json: strumento sbagliato in kb-{nome}")
+    if a["params"].get("think") is not False:
+        errori.append(f"assistenti.json: ragionamento acceso in kb-{nome}")
+    for testo in ("synthesize=true", "http://localhost:8090/content/"):
+        if testo not in a["params"]["system"]:
+            errori.append(f"assistenti.json: manca '{testo}' nel prompt di kb-{nome}")
+errori += [f"assistenti.json: {i} non ha un argomento" for i in assistenti]
+
 for file in [RADICE / "README.md", *RADICE.glob("docs/*.md"), *RADICE.glob("prove/*.md")]:
     testo = re.sub(r"(?s)```.*?```", "", file.read_text())
     for link in re.findall(r"\]\(([^)\s]+)\)", testo):
