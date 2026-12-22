@@ -15,7 +15,7 @@ Wikipedia, manuali e un'AI locale che li consulta, senza Internet. Pensato per F
 
 Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono solo dal PC stesso.
 
-Altre guide: [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md).
+**Da dove iniziare: la [scaletta](docs/scaletta.md).** Altre guide: [kit d'emergenza](docs/kit-emergenza.md), [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md).
 
 ## Avanzamento
 
@@ -28,6 +28,7 @@ Altre guide: [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ss
 - [ ] 7. Backup
 - [ ] 8. Telefono
 - [ ] 9. SSD esterni ed e-ink
+- [ ] 10. Kit d'emergenza
 
 ## 1. Pacchetti e cartelle
 
