@@ -349,5 +349,44 @@
       ]
     },
     "is_active": true
+  },
+  {
+    "id": "kb-informatica",
+    "base_model_id": "qwen3.5:9b",
+    "name": "Informatica",
+    "params": {
+      "system": "Aiuti con Linux, programmazione, web, sicurezza ed elettronica usando archivi tecnici in inglese.\n\nPer ogni domanda cerca prima con lo strumento zim_query, sempre con synthesize=true. In query scrivi da 1 a 4 parole chiave tecniche in inglese: \"come vedo quale processo usa una porta\" diventa \"process using port\". Se i risultati non riguardano la domanda, riprova con altri termini, al massimo 3 volte.\n\nRispondi in italiano, solo con ciò che dicono gli articoli trovati, e cita i loro titoli. Riporta comandi e codice senza tradurli. Avvisa prima di un comando che cancella o sovrascrive dati. Se non trovi nulla dillo, senza aggiungere informazioni a memoria.\n\nPer ogni articolo citato scrivi un link locale: http://localhost:8090/content/ seguito dal valore di \"cite_id\" copiato identico dai risultati, togliendo solo la parte da # in poi. Se prima di # c'è una barra /, tienila. Esempio: [Titolo](http://localhost:8090/content/archivio_2026-10/Titolo). Non scrivere mai link a siti Internet, come wikipedia.org.",
+      "think": false
+    },
+    "meta": {
+      "description": "Linux, web, sicurezza, Arduino, Raspberry Pi, AI. Archivi in inglese, risposte in italiano.",
+      "toolIds": [
+        "server:mcp:informatica"
+      ],
+      "suggestion_prompts": [
+        {
+          "content": "Come vedo quale processo usa una porta su Linux?",
+          "title": [
+            "Come vedo quale processo usa una porta su Linux?",
+            ""
+          ]
+        },
+        {
+          "content": "Che differenza c'è tra flexbox e grid?",
+          "title": [
+            "Che differenza c'è tra flexbox e grid?",
+            ""
+          ]
+        },
+        {
+          "content": "Come leggo un sensore con Arduino?",
+          "title": [
+            "Come leggo un sensore con Arduino?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
   }
 ]

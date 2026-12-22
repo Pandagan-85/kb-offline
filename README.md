@@ -24,6 +24,7 @@ Wikipedia, manuali e un'AI locale che li consulta, senza Internet. Pensato per F
 | Emergenza | ScoutWiki, manuali su acqua e nodi | Come si accende un fuoco da campo? |
 | Viaggi | Wikivoyage, mappa OpenStreetMap d'Europa | Cosa vedere a Cagliari? |
 | Libri | Progetto Gutenberg, Wikibooks | Chi ha scritto Le avventure di Pinocchio? |
+| Informatica | Linux, web, sicurezza, Arduino, Raspberry Pi, in inglese | Come vedo quale processo usa una porta? |
 | Dizionari | Wikizionario italiano e inglese | Che cosa vuol dire "bread"? |
 
 Gli archivi si scaricano a parte, solo quelli che interessano: vedi il [passo 2](#2-primo-archivio-zim).
@@ -37,11 +38,11 @@ Gli archivi si scaricano a parte, solo quelli che interessano: vedi il [passo 2]
 | [Kiwix](https://kiwix.org) | Legge e cerca negli archivi ZIM | `localhost:8090` |
 | [Ollama](https://ollama.com) | Esegue il modello AI | `localhost:11434` |
 | [Open WebUI](https://docs.openwebui.com) | Interfaccia di chat | `localhost:3001` |
-| [openzim-mcp](https://github.com/cameronrye/openzim-mcp) | Fa cercare il modello negli ZIM, un servizio per argomento | `localhost:8001`-`8009` |
+| [openzim-mcp](https://github.com/cameronrye/openzim-mcp) | Fa cercare il modello negli ZIM, un servizio per argomento | `localhost:8001`-`8010` |
 
 Per la sola enciclopedia bastano i passi 1, 2 e 3. Tutti i servizi rispondono solo dal PC stesso e si avviano a richiesta, non al boot.
 
-**Da dove iniziare: la [scaletta](docs/scaletta.md).** Altre guide: [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md).
+**Da dove iniziare: la [scaletta](docs/scaletta.md).** Altre guide: [telefono Android](docs/android.md), [SSD esterni ed e-ink](docs/ssd-eink.md). Idee per il futuro: [da valutare](docs/da-valutare.md).
 
 ## Avanzamento
 
@@ -122,10 +123,16 @@ Dopo la prova, in ordine di priorità (dimensioni di dicembre 2026):
 | `libri` | Progetto Gutenberg in italiano | `gutenberg_it_all` | 0,9 GB |
 | `libri` | Wikibooks in italiano | `wikibooks_it_all_maxi` | 2 GB |
 | `enciclopedia` | Vikidia, per ragazzi | `vikidia_it_all_maxi` | 0,1 GB |
+| `libri` | Wikisource e Wikiquote in italiano | `wikisource_it_all_maxi`, `wikiquote_it_all_maxi` | 1,9 GB |
+| `enciclopedia` | Wikiversità e simulazioni PhET in italiano | `wikiversity_it_all_maxi`, `phet_it_all` | 0,4 GB |
+| `salute` | MedlinePlus e MDWiki, in inglese | `medlineplus.gov_en_all`, `mdwiki_en_all_maxi` | 4,2 GB |
+| `casa` | Fai da te, giardino, auto, in inglese | `diy`, `gardening` e `mechanics.stackexchange.com_en_all`, `appropedia_en_all_maxi` | 3,9 GB |
+| `informatica` | Linux, web, sicurezza, elettronica, AI | `archlinux_en_all_maxi`, `developer.mozilla.org_en_all`, `unix`, `security`, `arduino`, `raspberrypi`, `ai` e `datascience.stackexchange.com_en_all` | 3,3 GB |
+| `inglese` | CIA World Factbook, enciclopedia di filosofia | `theworldfactbook_en_all`, `internet-encyclopedia-philosophy_en_all` | 0,5 GB |
 | `inglese` | Wikipedia in inglese, con immagini | `wikipedia_en_all_maxi` | 127 GB |
 | `inglese` | In alternativa, senza immagini | `wikipedia_en_all_nopic` | 53 GB |
 
-Tutti insieme sono circa 200 GB: conviene lasciarli scaricare di notte, con la sospensione del PC disattivata.
+Tutti insieme sono circa 220 GB: conviene lasciarli scaricare di notte, con la sospensione del PC disattivata.
 
 Gli archivi `zimgit-*` e `usda-2015` (acqua, nodi, medicina da campo, conserve) sono raccolte di PDF senza indice di ricerca: si leggono in Kiwix, ma il modello non li trova.
 
@@ -196,6 +203,7 @@ Parte un servizio per ogni argomento che ha almeno un archivio. In Open WebUI:
 | Libri | `libri` | `http://127.0.0.1:8007/mcp` |
 | Dizionari | `dizionari` | `http://127.0.0.1:8008/mcp` |
 | Wikipedia inglese | `inglese` | `http://127.0.0.1:8009/mcp` |
+| Informatica | `informatica` | `http://127.0.0.1:8010/mcp` |
 
 3. In **Workspace > Models**, aprire il menu accanto a **+**, scegliere l'importazione e caricare [assistenti.json](assistenti.json).
 
