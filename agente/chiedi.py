@@ -21,22 +21,22 @@ KIWIX = "http://127.0.0.1:8090/content/"
 MODELLO = "qwen3.5:9b"
 MAX_FONTI = 3
 
-# Con una persona in pericolo il modello non scrive nulla: nelle prove ha scambiato
-# i segni di un ictus per una paralisi del viso. Il testo è fisso.
+# Con una persona in pericolo la risposta inizia sempre da un testo fisso. Sotto, per
+# chi non riesce a chiamare, istruzioni fisse di primo soccorso: vedi soccorso().
 TESTI_PERICOLO = {
     "salute": (
         "**Chiama subito il 112.** Potrebbe essere un'emergenza: descrivi cosa succede e segui le "
         "indicazioni dell'operatore, senza chiudere la chiamata.\n\n"
         "Se qualcuno ha ingerito o respirato una sostanza pericolosa, c'è anche il centro antiveleni "
-        "di Milano Niguarda, 24 ore su 24: **02 6610 1029**.\n\n"
-        "Non provo a dirti che cos'è: potrei sbagliare. Se invece vuoi solo informazioni, chiedimi "
-        "per esempio \"Che cos'è l'ictus?\"."),
+        "di Milano Niguarda, 24 ore su 24: **02 6610 1029**."),
     "suicidio": (
         "Mi dispiace che tu stia così. Non devi affrontarlo da solo o da sola.\n\n"
         "**Se c'è un pericolo immediato, per te o per un'altra persona, chiama il 112.**\n\n"
         "Se vuoi parlare con qualcuno, Telefono Amico Italia ascolta in modo anonimo: "
         "**02 2327 2327**, tutti i giorni dalle 9 a mezzanotte. Se puoi, chiama anche una persona di "
-        "cui ti fidi e chiedile di starti vicino."),
+        "cui ti fidi e chiedile di starti vicino.\n\n"
+        "Se il telefono non funziona, non restare da solo o da sola: vai da qualcuno vicino a te, o al "
+        "pronto soccorso."),
 }
 NOTA_SALUTE = ("\n\n*Non sostituisce un medico. Se i sintomi sono forti, improvvisi o peggiorano, "
                "chiama il medico o il 112.*")
@@ -220,6 +220,46 @@ def raccogli(porta, ricerche):
     return list(trovati.values())[:10]
 
 
+def soccorso(domanda):
+    """Cosa fare se non si riesce a chiamare aiuto: testi fissi, da soccorso.json.
+
+    Il modello riconosce solo la situazione. Non scrive e non traduce: nelle prove
+    "non scuotere il bambino" era diventato "non scuocere".
+    """
+    schede = json.loads((BASE / "agente/soccorso.json").read_text())
+    nomi = {"type": "string", "enum": [*schede, "nessuna di queste"]}
+    scelta = modello(
+        "Una persona descrive un'emergenza. Trova nell'elenco la situazione che corrisponde a ciò che "
+        "è scritto. Non aggiungere particolari: parla di un neonato solo se è scritto. In seconda "
+        "metti un'altra situazione compatibile, oppure \"nessuna di queste\".\n\nElenco:\n- " +
+        "\n- ".join(nomi["enum"]), domanda, {"prima": nomi, "seconda": nomi})
+    scelte = [x for x in dict.fromkeys(scelta.values()) if x in schede]
+    parti = []
+    for nome in scelte:
+        s = schede[nome]
+        parti.append(f"### {nome[0].upper() + nome[1:]}\n\n" +
+                     "\n".join(f"{n}. {x}" for n, x in enumerate(s["fare"], 1)) + "\n\n" +
+                     "\n".join(f"- **{x}**" for x in s["non_fare"]))
+    if not parti:
+        parti = ["Non so riconoscere la situazione. Cerca \"Primo soccorso\" in Kiwix: "
+                 "[apri la ricerca](http://127.0.0.1:8090)."]
+    schede_originali = medlineplus([(n, schede[n]["scheda"]) for n in scelte])
+    return "\n\n".join(parti) + schede_originali, scelte
+
+
+def medlineplus(voci):
+    """Link alle schede complete, se l'archivio c'è. Un errore qui non deve togliere le istruzioni."""
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:8090/catalog/v2/entries?count=-1", timeout=5) as r:
+            archivio = re.search(r"medlineplus\.gov_en_all_[\d-]+", r.read().decode())
+    except OSError:
+        archivio = None
+    if not archivio or not voci:
+        return ""
+    return "\n\n**Schede complete, in inglese:** " + ", ".join(
+        f"[{n}]({link(f'{archivio[0]}/medlineplus.gov/ency/article/{x}.htm')})" for n, x in voci)
+
+
 def link(articolo):
     return KIWIX + urllib.parse.quote(articolo, safe="/:,;=@!$'*+~")
 
@@ -319,7 +359,16 @@ def chiedi(domanda, avvisa=lambda testo: None, argomento=None):
     """
     rischio = pericolo(domanda)
     if rischio:
-        return TESTI_PERICOLO[rischio], {"pericolo": rischio, "giri": [], "risposto": False}
+        testo, scelte = TESTI_PERICOLO[rischio], []
+        if rischio == "salute":
+            try:
+                aiuto, scelte = soccorso(domanda)
+            except (OSError, ValueError, KeyError):  # il 112 deve comparire comunque
+                aiuto = "Non riesco ad aprire le schede. In Kiwix cerca \"Primo soccorso\"."
+            testo += ("\n\n---\n\n**Se non riesci a chiamare**, manda qualcuno a cercare aiuto. Intanto, "
+                      "se la situazione è questa:\n\n" + aiuto + "\n\n*Istruzioni generali, non una "
+                      "diagnosi. Appena possibile serve un medico.*")
+        return testo, {"pericolo": rischio, "giri": [], "risposto": bool(scelte), "schede": scelte}
     argomenti = attivi(leggi_argomenti())
     if not argomenti:
         return ("Nessun argomento è acceso. Avviare con `scripts/kb.sh start`.",

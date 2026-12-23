@@ -1,0 +1,503 @@
+{
+  "non respira, adulto o ragazzo": {
+    "scheda": "000013",
+    "fare": [
+      "Mettila sulla schiena, su un piano rigido.",
+      "Metti le mani una sull'altra al centro del petto e premi forte e veloce: 5-6 cm, 100-120 volte al minuto. Lascia risalire il petto ogni volta.",
+      "Se sai farlo, ogni 30 compressioni inclina la testa indietro, chiudi il naso e dai 2 soffi. Altrimenti fai solo le compressioni.",
+      "Se c'è un defibrillatore accendilo e segui la voce.",
+      "Continua finché respira normalmente o arriva aiuto. Se siete in due, datevi il cambio ogni 2 minuti."
+    ],
+    "non_fare": [
+      "Non aspettare se fa respiri rari e rumorosi: non sta respirando, inizia subito."
+    ]
+  },
+  "non respira, bambino da 1 anno in su": {
+    "scheda": "000012",
+    "fare": [
+      "Mettilo sulla schiena, su un piano rigido.",
+      "Inclina un po' la testa indietro, chiudi il naso e dai 5 soffi, quanto basta per vedere il petto alzarsi.",
+      "Fai 30 compressioni al centro del petto, con una o due mani, abbassandolo di circa un terzo, 100-120 al minuto. Poi 2 soffi, e ripeti.",
+      "Se c'è un defibrillatore accendilo e segui la voce.",
+      "Continua finché respira o arriva aiuto."
+    ],
+    "non_fare": [
+      "Non scuoterlo."
+    ]
+  },
+  "non respira, neonato sotto l'anno": {
+    "scheda": "000011",
+    "fare": [
+      "Mettilo sulla schiena, su un piano rigido, con la testa dritta, non piegata indietro.",
+      "Copri bocca e naso con la tua bocca e dai 5 piccoli soffi, quanto basta per vedere il petto alzarsi.",
+      "Fai 30 compressioni al centro del petto con due dita o due pollici, abbassandolo di circa un terzo, 100-120 al minuto. Poi 2 soffi, e ripeti.",
+      "Continua finché respira o arriva aiuto."
+    ],
+    "non_fare": [
+      "Non scuoterlo mai."
+    ]
+  },
+  "svenuto o non si sveglia, ma respira": {
+    "scheda": "000022",
+    "fare": [
+      "Controlla che respiri davvero: guarda il petto e ascolta per 10 secondi. Se non respira normalmente inizia il massaggio cardiaco: mani al centro del petto, forte e veloce.",
+      "Se respira, giralo su un fianco con la testa un po' indietro e la bocca verso il basso.",
+      "Ricontrolla il respiro di continuo e tienilo al caldo."
+    ],
+    "non_fare": [
+      "Non dare da mangiare o da bere.",
+      "Non lasciarlo solo.",
+      "Se è caduto o ha avuto un incidente non spostarlo, a meno che sia in pericolo, vomiti o respiri male.",
+      "Non mettere cuscini sotto la testa."
+    ]
+  },
+  "soffoca con qualcosa in gola, adulto o bambino": {
+    "scheda": "000049",
+    "fare": [
+      "Se tossisce o parla, fallo tossire.",
+      "Se non riesce, piegalo in avanti e dai 5 colpi forti tra le scapole con il palmo.",
+      "Se non basta fai 5 spinte: da dietro, pugno tra ombelico e sterno, tira verso di te e in alto. In gravidanza spingi sul centro del petto.",
+      "Alterna 5 colpi e 5 spinte. Se sviene, inizia il massaggio cardiaco."
+    ],
+    "non_fare": [
+      "Non infilare le dita in bocca alla cieca.",
+      "Non fare le spinte sull'addome ai bambini sotto l'anno."
+    ]
+  },
+  "soffoca, neonato sotto l'anno": {
+    "scheda": "000048",
+    "fare": [
+      "Tienilo a pancia in giù sull'avambraccio, con la testa più bassa del corpo e sostenuta.",
+      "Dai 5 colpi tra le scapole con il palmo.",
+      "Se non basta giralo sulla schiena e fai 5 compressioni al centro del petto con due dita.",
+      "Alterna. Se non reagisce più, inizia soffi e massaggio cardiaco."
+    ],
+    "non_fare": [
+      "Non spingere sull'addome.",
+      "Non infilare le dita in bocca alla cieca.",
+      "Non scuoterlo."
+    ]
+  },
+  "ha soffocato ed è svenuto": {
+    "scheda": "000051",
+    "fare": [
+      "Mettilo sulla schiena e inizia il massaggio cardiaco: 30 compressioni forti e veloci al centro del petto.",
+      "Apri la bocca: se vedi l'oggetto e riesci a prenderlo, toglilo.",
+      "Prova 2 soffi, poi riprendi le compressioni. Continua finché respira o arriva aiuto."
+    ],
+    "non_fare": [
+      "Non infilare le dita in bocca alla cieca."
+    ]
+  },
+  "fatica a respirare": {
+    "scheda": "000007",
+    "fare": [
+      "Aiutalo a stare seduto, un po' piegato in avanti, e allenta i vestiti.",
+      "Se ha un suo spray per l'asma, aiutalo a usarlo.",
+      "Tienilo calmo e controlla il respiro. Se smette di respirare, inizia il massaggio cardiaco."
+    ],
+    "non_fare": [
+      "Non farlo sdraiare se così respira peggio.",
+      "Non dare da mangiare o da bere."
+    ]
+  },
+  "dolore al petto, possibile infarto": {
+    "scheda": "000063",
+    "fare": [
+      "Fallo sedere o stare semisdraiato, a riposo, e allenta i vestiti.",
+      "Se è adulto, sveglio, non è allergico all'aspirina e non ha perdite di sangue, può masticare un'aspirina da 300 mg.",
+      "Se ha una sua medicina per il cuore, come la nitroglicerina, aiutalo a prenderla come prescritto.",
+      "Raggiungete subito un ospedale, con qualcun altro alla guida.",
+      "Se sviene e non respira normalmente, inizia il massaggio cardiaco."
+    ],
+    "non_fare": [
+      "Non aspettare che passi.",
+      "Non farlo camminare, sforzare o guidare."
+    ]
+  },
+  "possibile ictus: bocca storta, parla male, braccio o gamba che non si muove": {
+    "scheda": "000726",
+    "fare": [
+      "Segna l'ora in cui sono iniziati i segni, o l'ultima volta che stava bene: serve per la cura.",
+      "Raggiungete subito un ospedale: ogni minuto conta, anche se i segni passano.",
+      "Tienilo sdraiato e tranquillo. Se è assonnato o vomita, giralo su un fianco.",
+      "Se non respira normalmente, inizia il massaggio cardiaco."
+    ],
+    "non_fare": [
+      "Non dare da mangiare o da bere: può soffocare.",
+      "Non dare medicine, nemmeno l'aspirina."
+    ]
+  },
+  "convulsioni": {
+    "scheda": "003200",
+    "fare": [
+      "Allontana gli oggetti duri e metti qualcosa di morbido sotto la testa.",
+      "Guarda l'orologio: oltre 5 minuti, o se ricomincia, è grave.",
+      "Quando finisce, giralo su un fianco e controlla che respiri.",
+      "Resta con lui finché è del tutto sveglio."
+    ],
+    "non_fare": [
+      "Non tenerlo fermo.",
+      "Non mettere nulla in bocca.",
+      "Non dare nulla da bere o da mangiare finché non è del tutto sveglio.",
+      "Non iniziare il massaggio cardiaco durante le convulsioni: solo se sono finite e non respira."
+    ]
+  },
+  "grave reazione allergica, gola o viso gonfi": {
+    "scheda": "000005",
+    "fare": [
+      "Se ha una penna di adrenalina, usala subito sulla parte esterna della coscia, anche sopra i vestiti.",
+      "Fallo sdraiare con le gambe alzate. Se respira male, seduto.",
+      "Se dopo 5 minuti non migliora e c'è una seconda penna, usala.",
+      "Raggiungete subito un ospedale, anche se migliora.",
+      "Se non respira, inizia il massaggio cardiaco."
+    ],
+    "non_fare": [
+      "Non farlo alzare in piedi o camminare.",
+      "Non affidarti solo a un antistaminico."
+    ]
+  },
+  "puntura di insetto senza gonfiore di gola o viso": {
+    "scheda": "000033",
+    "fare": [
+      "Raschia via il pungiglione con una tessera rigida o un'unghia, lava con acqua e sapone e metti del freddo avvolto in un panno.",
+      "Togli gli anelli se la zona si gonfia.",
+      "Tienilo d'occhio per un'ora: se si gonfiano viso o gola, respira male o sviene, è una reazione grave."
+    ],
+    "non_fare": [
+      "Non mettere il ghiaccio direttamente sulla pelle.",
+      "Non usare le pinzette sul pungiglione: spremono altro veleno."
+    ]
+  },
+  "perde molto sangue, o il sangue non si ferma": {
+    "scheda": "000045",
+    "fare": [
+      "Premi forte sulla ferita con un panno pulito, o con la mano, senza smettere.",
+      "Se il panno si inzuppa, mettine un altro sopra e premi di più.",
+      "Fallo sdraiare e coprilo.",
+      "Se è un braccio o una gamba e il sangue non si ferma, stringi un laccio largo 5-7 cm sopra la ferita, non su un'articolazione, e segna l'ora."
+    ],
+    "non_fare": [
+      "Non togliere oggetti conficcati: premi attorno.",
+      "Non togliere il primo panno.",
+      "Non allentare il laccio una volta stretto."
+    ]
+  },
+  "taglio o ferita che non sanguina molto": {
+    "scheda": "000043",
+    "fare": [
+      "Premi con un panno pulito finché smette di sanguinare.",
+      "Sciacqua con acqua pulita e copri.",
+      "Fatti vedere presto se è profonda, sporca, larga o causata da un morso. Controlla l'antitetanica."
+    ],
+    "non_fare": [
+      "Non togliere oggetti conficcati."
+    ]
+  },
+  "arto o dito amputato": {
+    "scheda": "000006",
+    "fare": [
+      "Premi forte sulla ferita. Se il sangue non si ferma, stringi un laccio 5-7 cm sopra e segna l'ora.",
+      "Avvolgi la parte staccata in una garza pulita e umida, chiudila in un sacchetto e metti il sacchetto in acqua e ghiaccio.",
+      "Raggiungete subito un ospedale, con la parte staccata."
+    ],
+    "non_fare": [
+      "Non mettere la parte a contatto diretto con il ghiaccio."
+    ]
+  },
+  "parte del corpo schiacciata": {
+    "scheda": "000024",
+    "fare": [
+      "Ferma il sangue premendo, copri con un panno umido e pulito.",
+      "Se riesci, solleva la parte sopra il cuore.",
+      "Se il peso schiaccia da molto tempo, cerca soccorritori prima di toglierlo: liberarla può essere pericoloso."
+    ],
+    "non_fare": [
+      "Non dare da bere se è confuso o molto pallido."
+    ]
+  },
+  "colpo alla testa": {
+    "scheda": "000028",
+    "fare": [
+      "Tienilo fermo e sdraiato, con testa e collo allineati.",
+      "Se sanguina, premi con un panno pulito, ma non se l'osso sembra rotto o rientrato.",
+      "Se vomita, giralo su un fianco tenendo insieme testa, collo e corpo.",
+      "È grave se è confuso, vomita, ha sonno, ha pupille diverse, perde liquido da naso o orecchie, o è svenuto: raggiungete un ospedale."
+    ],
+    "non_fare": [
+      "Non lasciarlo solo per 24 ore.",
+      "Non togliere il casco se non è necessario per respirare.",
+      "Non dargli alcol o medicine che fanno dormire.",
+      "Non togliere oggetti conficcati."
+    ]
+  },
+  "possibile lesione a collo o schiena": {
+    "scheda": "000029",
+    "fare": [
+      "Digli di non muoversi e tieni ferma la testa con le mani, nella posizione in cui si trova.",
+      "Mettigli panni arrotolati ai lati del collo e coprilo.",
+      "Se non respira, inizia il massaggio cardiaco: viene prima di tutto."
+    ],
+    "non_fare": [
+      "Non spostarlo, a meno che sia in pericolo di vita dove si trova.",
+      "Non piegare o girare collo e schiena.",
+      "Non togliere il casco."
+    ]
+  },
+  "osso rotto": {
+    "scheda": "000001",
+    "fare": [
+      "Tieni fermo l'arto nella posizione in cui è, bloccando anche le articolazioni sopra e sotto.",
+      "Se c'è una ferita, coprila con un panno pulito.",
+      "Metti del freddo avvolto in un panno."
+    ],
+    "non_fare": [
+      "Non raddrizzare l'osso.",
+      "Non farlo camminare se è una gamba, un'anca o il bacino."
+    ]
+  },
+  "ustione da calore": {
+    "scheda": "000030",
+    "fare": [
+      "Raffredda subito con acqua corrente fresca per 20 minuti.",
+      "Togli anelli e vestiti vicini, ma non quelli attaccati alla pelle.",
+      "Copri con pellicola da cucina o un panno pulito che non lascia peli, e tieni al caldo il resto del corpo.",
+      "È grave se è estesa, profonda, o su viso, mani o genitali: raggiungete un ospedale."
+    ],
+    "non_fare": [
+      "Non usare ghiaccio, burro, olio o dentifricio.",
+      "Non rompere le bolle.",
+      "Se l'ustione è estesa non immergere la persona in acqua fredda: può andare in shock."
+    ]
+  },
+  "sostanza chimica su pelle o occhi": {
+    "scheda": "000059",
+    "fare": [
+      "Proteggiti le mani e togli i vestiti bagnati dalla sostanza.",
+      "Se è polvere asciutta, prima spazzolala via.",
+      "Sciacqua con molta acqua corrente per almeno 20 minuti, tranne con calce viva e metalli come sodio, potassio, magnesio o litio. Per gli occhi tieni aperte le palpebre e togli le lenti."
+    ],
+    "non_fare": [
+      "Non provare a neutralizzarla con altre sostanze.",
+      "Non usare acqua su calce viva o metalli come sodio, potassio, magnesio e litio: spazzola via e basta."
+    ]
+  },
+  "ferita o corpo estraneo nell'occhio": {
+    "scheda": "000054",
+    "fare": [
+      "Se è polvere, sciacqua con acqua pulita.",
+      "Se qualcosa è conficcato, copri l'occhio senza premere e raggiungete un ospedale."
+    ],
+    "non_fare": [
+      "Non strofinare.",
+      "Non togliere oggetti conficcati."
+    ]
+  },
+  "scossa elettrica": {
+    "scheda": "000053",
+    "fare": [
+      "Prima stacca la corrente dal contatore.",
+      "Se non puoi, allontana la persona dal filo con qualcosa di asciutto che non conduce, come legno o plastica.",
+      "Se non respira, inizia il massaggio cardiaco.",
+      "Anche se sembra stare bene serve un controllo del cuore, soprattutto se batte forte o irregolare."
+    ],
+    "non_fare": [
+      "Non toccarla finché è a contatto con la corrente.",
+      "Non avvicinarti a cavi dell'alta tensione."
+    ]
+  },
+  "quasi annegato": {
+    "scheda": "000046",
+    "fare": [
+      "Portalo fuori dall'acqua senza metterti in pericolo.",
+      "Se non respira, dai 5 soffi, poi 30 compressioni e 2 soffi, e ripeti.",
+      "Se respira, giralo su un fianco, togli i vestiti bagnati e coprilo.",
+      "Raggiungete un ospedale anche se si riprende: può peggiorare dopo."
+    ],
+    "non_fare": [
+      "Non premere sulla pancia per far uscire l'acqua.",
+      "Non entrare in acqua se non sei addestrato: allunga un ramo, una corda o un salvagente."
+    ]
+  },
+  "ipotermia, corpo molto freddo": {
+    "scheda": "000038",
+    "fare": [
+      "Portalo al riparo, togli i vestiti bagnati e coprilo, testa compresa.",
+      "Scalda prima il tronco, con coperte o il contatto con un'altra persona.",
+      "Se è ben sveglio, dai bevande calde e dolci.",
+      "Muovilo con delicatezza. Se non respira, inizia il massaggio cardiaco."
+    ],
+    "non_fare": [
+      "Non dare alcol.",
+      "Non strofinare braccia e gambe.",
+      "Non usare calore diretto, come stufe o acqua molto calda."
+    ]
+  },
+  "congelamento di dita, piedi, naso o orecchie": {
+    "scheda": "000057",
+    "fare": [
+      "Portalo al caldo, togli anelli e vestiti bagnati.",
+      "Se non c'è rischio che si congeli di nuovo, immergi la parte in acqua tiepida, 37-39 gradi, per 20-30 minuti. Farà male.",
+      "Asciuga tamponando, metti garze tra le dita e copri.",
+      "Raggiungete un ospedale."
+    ],
+    "non_fare": [
+      "Non strofinare, nemmeno con la neve.",
+      "Non scaldare con fuoco, stufa o phon.",
+      "Non scaldare la parte se può congelarsi di nuovo.",
+      "Non camminare sui piedi congelati, se puoi evitarlo."
+    ]
+  },
+  "colpo di calore": {
+    "scheda": "000056",
+    "fare": [
+      "Portalo all'ombra o al fresco e togli i vestiti in più.",
+      "Raffreddalo subito: bagnalo e fagli aria, o immergilo in acqua fresca. Metti del freddo su collo, ascelle e inguine.",
+      "Se è ben sveglio, fallo bere a piccoli sorsi.",
+      "È gravissimo se è confuso, sviene o ha le convulsioni."
+    ],
+    "non_fare": [
+      "Non dare da bere se è confuso.",
+      "Non dare medicine per la febbre: non servono."
+    ]
+  },
+  "shock: pallido, sudato, polso debole": {
+    "scheda": "000039",
+    "fare": [
+      "Fallo sdraiare e, se non ha ferite a testa, schiena o gambe, alzagli le gambe di circa 30 cm.",
+      "Ferma eventuali perdite di sangue.",
+      "Coprilo e controlla il respiro. Se non respira, inizia il massaggio cardiaco."
+    ],
+    "non_fare": [
+      "Non dare da mangiare o da bere.",
+      "Non muoverlo se può avere una lesione alla schiena."
+    ]
+  },
+  "ha bevuto candeggina": {
+    "scheda": "002488",
+    "fare": [
+      "Sciacqua la bocca e togli i residui da labbra e viso.",
+      "Se è sveglio e inghiotte bene, dai qualche piccolo sorso d'acqua.",
+      "Tieni la bottiglia da mostrare ai medici e segna quanta ne ha bevuta e quando.",
+      "Raggiungete un ospedale, subito se respira male, ha dolore, perde saliva o vomita."
+    ],
+    "non_fare": [
+      "Non farlo vomitare.",
+      "Non dare aceto, limone o altro per neutralizzarla."
+    ]
+  },
+  "ha ingerito una pila": {
+    "scheda": "002764",
+    "fare": [
+      "Raggiungete subito un ospedale, anche se sta bene: una pila a bottone può bruciare la gola in 2 ore.",
+      "Se hai la confezione o una pila uguale, portala."
+    ],
+    "non_fare": [
+      "Non farlo vomitare.",
+      "Non aspettare che la espella."
+    ]
+  },
+  "ha ingerito un oggetto": {
+    "scheda": "000036",
+    "fare": [
+      "Se non respira o non parla, trattalo come un soffocamento: 5 colpi tra le scapole e 5 spinte sull'addome.",
+      "Raggiungete un ospedale se è appuntito, lungo, una calamita o una pila, o se ha dolore, saliva molto o vomita."
+    ],
+    "non_fare": [
+      "Non farlo vomitare.",
+      "Non dare da mangiare finché non lo vede un medico."
+    ]
+  },
+  "avvelenamento da farmaci, funghi, detersivi o altro": {
+    "scheda": "007579",
+    "fare": [
+      "Togli i residui dalla bocca e allontana la sostanza.",
+      "Conserva confezione, avanzi o funghi da mostrare ai medici. Segna quanto e quando.",
+      "Raggiungete un ospedale subito. Per i funghi ci deve andare chiunque li abbia mangiati, anche se sta bene.",
+      "Se è svenuto ma respira, giralo su un fianco. Se non respira, inizia il massaggio cardiaco."
+    ],
+    "non_fare": [
+      "Non farlo vomitare.",
+      "Non dare latte, olio o altri rimedi.",
+      "Non aspettare che compaiano i sintomi.",
+      "Non mettere nulla in bocca se è svenuto."
+    ]
+  },
+  "monossido di carbonio, stufa o gas di scarico": {
+    "scheda": "002804",
+    "fare": [
+      "Porta tutti all'aria aperta, subito, trattenendo il respiro mentre entri.",
+      "Se puoi farlo in fretta, spegni la fonte e apri le finestre.",
+      "Se non respira, inizia il massaggio cardiaco.",
+      "Raggiungete un ospedale anche se state meglio."
+    ],
+    "non_fare": [
+      "Non rientrare finché non è sicuro.",
+      "Non accendere fiamme o interruttori se può esserci anche gas."
+    ]
+  },
+  "overdose di droga": {
+    "scheda": "000016",
+    "fare": [
+      "Se non respira normalmente, inizia il massaggio cardiaco.",
+      "Se avete il naloxone, usalo.",
+      "Se respira, giralo su un fianco e resta a controllare il respiro.",
+      "Di' ai soccorritori cosa ha preso."
+    ],
+    "non_fare": [
+      "Non lasciarlo solo a smaltire.",
+      "Non farlo vomitare, non metterlo sotto la doccia fredda."
+    ]
+  },
+  "morso di serpente": {
+    "scheda": "000031",
+    "fare": [
+      "Allontanati dal serpente e tieni la persona ferma e calma.",
+      "Togli anelli e bracciali, blocca l'arto come se fosse rotto.",
+      "Segna l'ora e raggiungete un ospedale, facendo camminare la persona il meno possibile."
+    ],
+    "non_fare": [
+      "Non tagliare e non succhiare la ferita.",
+      "Non mettere lacci o ghiaccio.",
+      "Non cercare di prendere il serpente.",
+      "Non tenere la parte morsa più in alto del cuore.",
+      "Non dare da mangiare, da bere o medicine."
+    ]
+  },
+  "ferita da animale marino o medusa": {
+    "scheda": "000032",
+    "fare": [
+      "Esci dall'acqua e sciacqua con acqua di mare.",
+      "Togli i filamenti con una tessera rigida, proteggendoti le mani.",
+      "Immergi in acqua calda che si sopporta, circa 40-45 gradi, per almeno 20 minuti.",
+      "È grave se respira male o si gonfiano viso o gola."
+    ],
+    "non_fare": [
+      "Non sciacquare le meduse con acqua dolce.",
+      "Non strofinare, non usare urina."
+    ]
+  },
+  "forte mal di pancia": {
+    "scheda": "003120",
+    "fare": [
+      "Tienilo a riposo, nella posizione in cui sta meglio.",
+      "Raggiungete un ospedale se è forte e improvviso, se la pancia è dura, se c'è febbre, vomito continuo o sangue, o in gravidanza. Il dolore in basso a destra può essere appendicite."
+    ],
+    "non_fare": [
+      "Non dare da mangiare, lassativi o clisteri.",
+      "Non mettere calore sulla pancia."
+    ]
+  },
+  "zucchero basso in persona con diabete": {
+    "scheda": "000386",
+    "fare": [
+      "Se è sveglio e inghiotte bene, dai subito zucchero: 3-4 zollette, mezzo bicchiere di succo o di bibita non light.",
+      "Ripeti dopo 15 minuti se non migliora. Poi fagli mangiare qualcosa.",
+      "Se è svenuto, giralo su un fianco. Se c'è il glucagone, usalo."
+    ],
+    "non_fare": [
+      "Non mettere nulla in bocca se è svenuto o non inghiotte.",
+      "Non dare insulina."
+    ]
+  }
+}

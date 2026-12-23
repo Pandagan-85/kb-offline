@@ -126,7 +126,7 @@ Nel menu dei modelli compaiono **Chiedi a tutto**, che sceglie da solo dove cerc
 
 **Funziona se** la risposta finisce con un elenco di fonti e i link si aprono in Kiwix. La prima può richiedere più di un minuto, perché il modello si deve caricare.
 
-> Se una persona può essere in pericolo, non risponde il modello: compare un testo fisso con il 112. È una protezione in più, non una garanzia.
+> Se una persona può essere in pericolo, non risponde il modello: compare il 112 e, per quando il telefono non funziona, una scheda fissa di primo soccorso. È una protezione in più, non una garanzia: la situazione può essere riconosciuta male. Le schede non sono state controllate da un medico, conviene leggerle prima di averne bisogno.
 
 Se qualcosa non risponde, controllare `scripts/kb.sh status`.
 
