@@ -54,6 +54,10 @@ for i, a in agente.items():
     if i in diretti and a["meta"]["description"] != diretti[i]["meta"]["description"]:
         errori.append(f"agente/assistenti.json: descrizione diversa in {i}")
 
+for nome, s in json.loads((RADICE / "agente/soccorso.json").read_text()).items():
+    if not (s["fare"] and s["non_fare"] and re.fullmatch(r"\d{6}", s["scheda"])):
+        errori.append(f"agente/soccorso.json: scheda incompleta per {nome}")
+
 
 def ancore(file):
     """Titoli di un file, nella forma usata da GitHub nei collegamenti."""

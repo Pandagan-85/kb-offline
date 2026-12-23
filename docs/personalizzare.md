@@ -17,7 +17,7 @@ Kiwix legge le stesse cartelle e apre gli articoli citati nelle risposte.
 
 ### Cosa fa il programma
 
-1. **Pericolo.** Se una persona può essere in pericolo si ferma qui: testo fisso, niente modello.
+1. **Pericolo.** Se una persona può essere in pericolo si ferma qui. Prima il 112, poi cosa fare se non si riesce a chiamare: istruzioni fisse da [soccorso.json](../agente/soccorso.json). Il modello riconosce solo la situazione, non scrive nulla.
 2. **Argomento.** Quello dell'assistente, oppure con "Chiedi a tutto" il più adatto e uno di riserva.
 3. **Ricerca.** Il modello propone tre ricerche. Se esiste un articolo con quel titolo esatto, si apre direttamente.
 4. **Scelta.** Il modello scarta gli articoli fuori tema. Se non ne resta nessuno si passa alla riserva.

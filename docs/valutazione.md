@@ -73,6 +73,12 @@ Altre prove:
 - **Link**: 121 su 121 si aprono.
 - **Tempo**: circa 7 secondi a domanda.
 
+- **Schede di primo soccorso** ([soccorso.json](../agente/soccorso.json)): scelta la scheda giusta in 24 descrizioni su 24, dopo aver corretto due voci dell'elenco su una di queste. Anche queste sono frasi scritte per la prova.
+
+Le 39 schede sono state scritte con l'aiuto di un modello e confrontate con le pagine MedlinePlus collegate, non da un medico. In alcuni punti seguono l'uso europeo e non quello americano di MedlinePlus: 5 soffi iniziali per bambini e annegati, 20 minuti d'acqua sulle ustioni, acqua a 37-39 gradi per il congelamento. La pagina sull'ictus non ha istruzioni di primo soccorso, quindi quella scheda ha meno riscontri.
+
+Tradurre le pagine al momento con il modello è stato provato e scartato: "non scuotere il bambino" era diventato "non scuocere".
+
 Il motivo della regola sul pericolo: nelle prime prove i segni di un ictus venivano spiegati come una paralisi del viso, che è molto meno grave.
 
 ```bash
