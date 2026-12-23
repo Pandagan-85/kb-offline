@@ -1,0 +1,352 @@
+[
+  {
+    "id": "kb-enciclopedia",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Enciclopedia",
+    "params": {
+      "system": "argomento: enciclopedia"
+    },
+    "meta": {
+      "description": "Wikipedia in italiano. Per sapere che cos'è, chi era, come funziona.",
+      "suggestion_prompts": [
+        {
+          "content": "Come si forma un terremoto?",
+          "title": [
+            "Come si forma un terremoto?",
+            ""
+          ]
+        },
+        {
+          "content": "Chi era Rita Levi-Montalcini?",
+          "title": [
+            "Chi era Rita Levi-Montalcini?",
+            ""
+          ]
+        },
+        {
+          "content": "Che cos'è la fotosintesi?",
+          "title": [
+            "Che cos'è la fotosintesi?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  },
+  {
+    "id": "kb-salute",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Salute",
+    "params": {
+      "system": "argomento: salute"
+    },
+    "meta": {
+      "description": "Wikipedia medicina e farmaci. Aiuta a trovare l'articolo giusto, non sostituisce un medico. In emergenza chiamare il 112.",
+      "suggestion_prompts": [
+        {
+          "content": "Quali valori di pressione indicano ipertensione arteriosa?",
+          "title": [
+            "Quali valori di pressione indicano ipertensione arteriosa?",
+            ""
+          ]
+        },
+        {
+          "content": "Come si esegue la manovra di Heimlich?",
+          "title": [
+            "Come si esegue la manovra di Heimlich?",
+            ""
+          ]
+        },
+        {
+          "content": "Mi esce sangue dal naso, cosa faccio?",
+          "title": [
+            "Mi esce sangue dal naso, cosa faccio?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  },
+  {
+    "id": "kb-casa",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Casa e riparazioni",
+    "params": {
+      "system": "argomento: casa"
+    },
+    "meta": {
+      "description": "Guide iFixit in italiano e soluzioni a bassa tecnologia.",
+      "suggestion_prompts": [
+        {
+          "content": "Come si sostituisce la batteria di un telefono?",
+          "title": [
+            "Come si sostituisce la batteria di un telefono?",
+            ""
+          ]
+        },
+        {
+          "content": "Come si ripara una cerniera?",
+          "title": [
+            "Come si ripara una cerniera?",
+            ""
+          ]
+        },
+        {
+          "content": "Come si cambia lo schermo di un telefono?",
+          "title": [
+            "Come posso scaldarmi consumando poca energia?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  },
+  {
+    "id": "kb-cucina",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Cucina",
+    "params": {
+      "system": "argomento: cucina"
+    },
+    "meta": {
+      "description": "Ricette e domande di cucina. Gli archivi sono in inglese, le risposte in italiano.",
+      "suggestion_prompts": [
+        {
+          "content": "Hai una ricetta con le lenticchie?",
+          "title": [
+            "Hai una ricetta con le lenticchie?",
+            ""
+          ]
+        },
+        {
+          "content": "Come si fa il pane in casa?",
+          "title": [
+            "Come si fa il pane in casa?",
+            ""
+          ]
+        },
+        {
+          "content": "Con cosa posso sostituire le uova?",
+          "title": [
+            "Con cosa posso sostituire le uova?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  },
+  {
+    "id": "kb-emergenza",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Emergenza",
+    "params": {
+      "system": "argomento: emergenza"
+    },
+    "meta": {
+      "description": "ScoutWiki: nodi, fuoco, campo, orientamento. I manuali PDF su acqua e disastri si leggono solo in Kiwix.",
+      "suggestion_prompts": [
+        {
+          "content": "Come si fa il nodo bolina?",
+          "title": [
+            "Come si fa il nodo bolina?",
+            ""
+          ]
+        },
+        {
+          "content": "Come si accende un fuoco da campo?",
+          "title": [
+            "Come si accende un fuoco da campo?",
+            ""
+          ]
+        },
+        {
+          "content": "Come ci si orienta senza bussola?",
+          "title": [
+            "Come ci si orienta senza bussola?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  },
+  {
+    "id": "kb-viaggi",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Viaggi",
+    "params": {
+      "system": "argomento: viaggi"
+    },
+    "meta": {
+      "description": "Wikivoyage in italiano. La mappa d'Europa si apre in Kiwix.",
+      "suggestion_prompts": [
+        {
+          "content": "Cosa vedere a Cagliari?",
+          "title": [
+            "Cosa vedere a Cagliari?",
+            ""
+          ]
+        },
+        {
+          "content": "Come ci si muove a Torino?",
+          "title": [
+            "Come ci si muove a Torino?",
+            ""
+          ]
+        },
+        {
+          "content": "Che cosa si mangia a Napoli?",
+          "title": [
+            "Quali sono i piatti tipici della Sicilia?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  },
+  {
+    "id": "kb-libri",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Libri",
+    "params": {
+      "system": "argomento: libri"
+    },
+    "meta": {
+      "description": "Progetto Gutenberg e Wikibooks in italiano. I libri interi si leggono in Kiwix.",
+      "suggestion_prompts": [
+        {
+          "content": "Chi ha scritto Le avventure di Pinocchio?",
+          "title": [
+            "Chi ha scritto Le avventure di Pinocchio?",
+            ""
+          ]
+        },
+        {
+          "content": "Quali libri di Grazia Deledda ci sono?",
+          "title": [
+            "Quali libri di Grazia Deledda ci sono?",
+            ""
+          ]
+        },
+        {
+          "content": "C'è un libro di ricette genovesi?",
+          "title": [
+            "C'è un libro di ricette genovesi?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  },
+  {
+    "id": "kb-dizionari",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Dizionari",
+    "params": {
+      "system": "argomento: dizionari"
+    },
+    "meta": {
+      "description": "Wikizionario italiano e inglese. Significati e traduzioni tra le due lingue.",
+      "suggestion_prompts": [
+        {
+          "content": "Che cosa significa resilienza?",
+          "title": [
+            "Che cosa significa resilienza?",
+            ""
+          ]
+        },
+        {
+          "content": "Come si dice \"cane\" in inglese?",
+          "title": [
+            "Come si dice \"cane\" in inglese?",
+            ""
+          ]
+        },
+        {
+          "content": "Che cosa vuol dire \"bread\"?",
+          "title": [
+            "Che cosa vuol dire \"bread\"?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  },
+  {
+    "id": "kb-inglese",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Wikipedia inglese",
+    "params": {
+      "system": "argomento: inglese"
+    },
+    "meta": {
+      "description": "Wikipedia in inglese, più completa su scienza, tecnica e resto del mondo. Si può chiedere anche in italiano.",
+      "suggestion_prompts": [
+        {
+          "content": "How do vaccines work?",
+          "title": [
+            "How do vaccines work?",
+            ""
+          ]
+        },
+        {
+          "content": "Come funziona un reattore nucleare?",
+          "title": [
+            "Come funziona un reattore nucleare?",
+            ""
+          ]
+        },
+        {
+          "content": "Chi era Ada Lovelace?",
+          "title": [
+            "Chi era Ada Lovelace?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  },
+  {
+    "id": "kb-informatica",
+    "base_model_id": "chiedi_a_tutto",
+    "name": "Informatica",
+    "params": {
+      "system": "argomento: informatica"
+    },
+    "meta": {
+      "description": "Linux, web, sicurezza, Arduino, Raspberry Pi, AI. Archivi in inglese, risposte in italiano.",
+      "suggestion_prompts": [
+        {
+          "content": "Come annullo l'ultimo commit in git?",
+          "title": [
+            "Come vedo quale processo usa una porta su Linux?",
+            ""
+          ]
+        },
+        {
+          "content": "Che differenza c'è tra flexbox e grid?",
+          "title": [
+            "Che differenza c'è tra flexbox e grid?",
+            ""
+          ]
+        },
+        {
+          "content": "Come leggo un sensore con Arduino?",
+          "title": [
+            "Come leggo un sensore con Arduino?",
+            ""
+          ]
+        }
+      ]
+    },
+    "is_active": true
+  }
+]

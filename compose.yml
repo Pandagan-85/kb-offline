@@ -26,6 +26,10 @@ services:
       OFFLINE_MODE: "${OFFLINE_MODE:-false}"
     volumes:
       - "webui:/app/backend/data"
+      # Codice e configurazione di "Chiedi a tutto", in sola lettura
+      - "./agente:/kb/agente:ro,z"
+      - "./argomenti.conf:/kb/argomenti.conf:ro,z"
+      - "./assistenti.json:/kb/assistenti.json:ro,z"
     restart: "no"
 
 volumes:

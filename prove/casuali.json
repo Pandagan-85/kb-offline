@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "tipo": "informatica",
+    "domanda": "Posso collegare un sensore da 12V a un Arduino Uno che lavora a 5V?",
+    "articoli": [
+      "questions/81475/"
+    ]
+  },
+  {
+    "id": 2,
+    "tipo": "informatica",
+    "domanda": "Il mio Arduino scotta, è normale?",
+    "articoli": [
+      "questions/24165/"
+    ]
+  },
+  {
+    "id": 3,
+    "tipo": "informatica",
+    "domanda": "Come risolvo per sempre l'errore di permessi su /dev/vchiq?",
+    "articoli": [
+      "questions/19436/"
+    ]
+  },
+  {
+    "id": 4,
+    "tipo": "informatica",
+    "domanda": "Si riescono a emulare i giochi del Dreamcast sul Raspberry Pi?",
+    "articoli": [
+      "questions/41122/"
+    ]
+  },
+  {
+    "id": 5,
+    "tipo": "informatica",
+    "domanda": "Che differenza c'è tra modelli parametrici e non parametrici?",
+    "articoli": [
+      "questions/23777/"
+    ]
+  },
+  {
+    "id": 6,
+    "tipo": "informatica",
+    "domanda": "Mi viene un information gain negativo calcolandolo con l'entropia, dove sbaglio?",
+    "articoli": [
+      "questions/4779/"
+    ]
+  },
+  {
+    "id": 7,
+    "tipo": "informatica",
+    "domanda": "Come conviene salvare in un database le feature che ho calcolato?",
+    "articoli": [
+      "questions/32414/"
+    ]
+  },
+  {
+    "id": 8,
+    "tipo": "informatica",
+    "domanda": "Gli alberi decisionali soffrono della maledizione della dimensionalità?",
+    "articoli": [
+      "questions/31802/"
+    ]
+  },
+  {
+    "id": 9,
+    "tipo": "cucina",
+    "domanda": "Se lascio la carne a bollire troppo diventa dura?",
+    "articoli": [
+      "questions/23172/"
+    ]
+  },
+  {
+    "id": 10,
+    "tipo": "cucina",
+    "domanda": "Posso mettere i cetriolini fermentati a bagnomaria per conservarli?",
+    "articoli": [
+      "questions/99910/"
+    ]
+  },
+  {
+    "id": 11,
+    "tipo": "cucina",
+    "domanda": "Quanto tempo prima devo salare a secco un tacchino scongelato?",
+    "articoli": [
+      "questions/63400/"
+    ]
+  },
+  {
+    "id": 12,
+    "tipo": "cucina",
+    "domanda": "Il cavolo ornamentale si può mangiare?",
+    "articoli": [
+      "questions/20561/"
+    ]
+  },
+  {
+    "id": 13,
+    "tipo": "informatica",
+    "domanda": "Ci si può fidare degli Arduino cinesi che costano poco?",
+    "articoli": [
+      "questions/22657/"
+    ]
+  },
+  {
+    "id": 14,
+    "tipo": "informatica",
+    "domanda": "Come si usano le 4 porte seriali dell'Arduino Mega?",
+    "articoli": [
+      "questions/1202/"
+    ]
+  },
+  {
+    "id": 15,
+    "tipo": "informatica",
+    "domanda": "Come faccio partire da solo uno stream ogg quando si accende il Raspberry?",
+    "articoli": [
+      "questions/14188/"
+    ]
+  },
+  {
+    "id": 16,
+    "tipo": "informatica",
+    "domanda": "Non vedo bene la schermata di avvio del Raspberry sull'HDMI",
+    "articoli": [
+      "questions/119021/"
+    ]
+  },
+  {
+    "id": 17,
+    "tipo": "informatica",
+    "domanda": "Come riconosco un oggetto preso da una foto dentro un'altra foto, senza etichette?",
+    "articoli": [
+      "questions/35146/"
+    ]
+  },
+  {
+    "id": 18,
+    "tipo": "informatica",
+    "domanda": "Come si ricava la regola di aggiornamento di TD(0) off-policy con importance sampling?",
+    "articoli": [
+      "questions/45487/"
+    ]
+  },
+  {
+    "id": 19,
+    "tipo": "informatica",
+    "domanda": "Posso usare doc2vec per classificare dei testi?",
+    "articoli": [
+      "questions/47223/"
+    ]
+  },
+  {
+    "id": 20,
+    "tipo": "informatica",
+    "domanda": "Se una rete neurale approssima qualsiasi funzione, l'errore irriducibile è zero?",
+    "articoli": [
+      "questions/52783/"
+    ]
+  },
+  {
+    "id": 21,
+    "tipo": "cucina",
+    "domanda": "Con cosa sostituisco lo zucchero in una marmellata densa?",
+    "articoli": [
+      "questions/104997/"
+    ]
+  },
+  {
+    "id": 22,
+    "tipo": "cucina",
+    "domanda": "Per il curry indiano meglio pomodori freschi o in scatola?",
+    "articoli": [
+      "questions/42230/"
+    ]
+  },
+  {
+    "id": 23,
+    "tipo": "cucina",
+    "domanda": "Un contenitore dove è marcito del cibo si può riusare dopo averlo lavato?",
+    "articoli": [
+      "questions/112373/"
+    ]
+  },
+  {
+    "id": 24,
+    "tipo": "cucina",
+    "domanda": "Il mio lievito madre fa troppo liquido in superficie, come lo riduco?",
+    "articoli": [
+      "questions/21572/"
+    ]
+  }
+]

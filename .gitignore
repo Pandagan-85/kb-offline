@@ -5,3 +5,4 @@ zim
 *.1pux
 *.csv
 prove/risultati/
+__pycache__/
