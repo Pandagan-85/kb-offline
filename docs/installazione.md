@@ -97,7 +97,7 @@ ollama pull qwen3.5:9b   # quello usato dagli assistenti
 
 | Memoria GPU | Modello |
 | --- | --- |
-| 8 GB | `qwen3.5:9b`, oppure `qwen3.5:4b` per consumare meno, cambiando `base_model_id` in `assistenti.json` |
+| 8 GB | `qwen3.5:9b`, oppure `qwen3.5:4b` per consumare meno, cambiandolo anche come spiegato al passo 5 |
 | 16 GB | `gemma4:12b` o `gpt-oss:20b` |
 | 24 GB | `gemma4:26b` o `qwen3.8:27b` |
 
