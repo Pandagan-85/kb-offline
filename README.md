@@ -10,7 +10,8 @@ Wikipedia, manuali e un'AI locale che li consulta, senza Internet. Pensato per F
 - **Chiedere** a un'AI che gira sul PC: cerca negli archivi, risponde in italiano e cita gli articoli.
 - **Chiedere a tutto**: l'assistente sceglie da solo dove cercare. Oppure se ne usa uno per tema, già pronto da importare.
 - **Accendere solo ciò che serve**, con un comando, e spegnere tutto quando si è finito.
-- **Misurare la qualità** delle risposte con venti domande di prova.
+- **Sapere cosa fare in emergenza** anche se il telefono non funziona: sotto l'invito a chiamare il 112 c'è una scheda di primo soccorso.
+- **Misurare la qualità** delle risposte con domande di prova.
 
 ![Chat in Open WebUI: il modello cerca negli archivi e cita l'articolo](docs/img/chat-archivi-offline.png)
 
@@ -31,7 +32,7 @@ Wikipedia, manuali e un'AI locale che li consulta, senza Internet. Pensato per F
 
 Gli archivi si scaricano a parte, solo quelli che interessano: l'elenco con le dimensioni è nell'[installazione](docs/installazione.md#2-primo-archivio-zim).
 
-> **Attenzione:** il modello può sbagliare, anche sulla salute. Serve a trovare l'articolo giusto, non sostituisce un medico. In emergenza chiamare il 112.
+> **Attenzione:** il modello può sbagliare, anche sulla salute. Serve a trovare l'articolo giusto, non sostituisce un medico. In emergenza chiamare il 112. Le schede di primo soccorso non sono state controllate da un medico.
 
 ## Uso quotidiano
 
@@ -85,15 +86,18 @@ Tutti i servizi rispondono solo dal PC stesso e si avviano a richiesta, non al b
 - [ ] 8. Telefono
 - [ ] 9. SSD esterni ed e-ink
 
-Prossimi passi:
+Prossimi passi, in ordine:
 
 - [x] Archivi divisi per argomento, con un assistente ciascuno
 - [x] Prime venti domande di prova, su Salute
 - [x] "Chiedi a tutto", che sceglie da solo l'argomento
 - [x] Download completi: Wikipedia in italiano e in inglese, Wikizionario inglese, mappa d'Europa
+- [x] Schede di primo soccorso sotto il 112
+- [ ] **Si riparte da qui:** ricerca migliore in "Chiedi a tutto", che oggi cita l'articolo atteso in [12 domande casuali su 24](docs/valutazione.md#chiedi-a-tutto)
+- [ ] Schede di primo soccorso lette da un medico o da un soccorritore
 - [ ] Mappe provate senza rete
 - [ ] [Valutazione](docs/valutazione.md) su tutti gli argomenti, con domande estratte a caso
-- [ ] Confronto tra openzim-mcp e Zimi, poi scelta se costruire un [agente](docs/da-valutare.md#strumenti)
+- [ ] Confronto tra openzim-mcp e [Zimi](docs/da-valutare.md#strumenti)
 - [ ] Manuali PDF consultabili dall'AI
 
 ## Limiti
