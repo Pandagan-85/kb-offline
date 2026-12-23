@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Scarica uno ZIM, controlla lo spazio e verifica lo SHA-256.
 # Se si interrompe, rilanciare lo stesso comando: riprende da dove era.
+# Se è lento, si può scegliere un altro server ufficiale con MIRROR=https://...
+# (elenco: aggiungere .mirrorlist al link). L'impronta arriva sempre da Kiwix.
 set -euo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")/.."
@@ -29,6 +31,7 @@ fi
 mkdir -p "$ZIM_DIR"
 
 file="$(basename "$url")"
+origine="${MIRROR:-https://download.kiwix.org/zim}/${url#https://download.kiwix.org/zim/}"
 finale="$ZIM_DIR/$file"
 # Kiwix carica *.zim: il nome cambia solo a download verificato
 parziale="$finale.part"
@@ -52,18 +55,25 @@ fi
 
 # Se il file è già completo passa subito alla verifica
 if [ "$totale" -eq 0 ] || [ "$scaricato" -lt "$totale" ]; then
-  # Se la connessione resta ferma per 30 secondi, riprende da dove era
-  for tentativo in $(seq 1 20); do
-    if curl -fL --connect-timeout 20 --speed-limit 1000 --speed-time 30 \
-      -C - -o "$parziale" "$url"; then
-      break
+  # Se la connessione resta ferma per 30 secondi, riprende da dove era.
+  # Si arrende solo dopo 20 tentativi di fila senza scaricare nulla.
+  a_vuoto=0
+  until curl -fL --connect-timeout 20 --speed-limit 1000 --speed-time 30 \
+    -C - -o "$parziale" "$origine"; do
+    prima="$scaricato"
+    scaricato=0
+    [ -e "$parziale" ] && scaricato="$(stat -c %s "$parziale")"
+    if [ "$scaricato" -gt "$prima" ]; then
+      a_vuoto=0
+    else
+      a_vuoto=$((a_vuoto + 1))
     fi
-    if [ "$tentativo" -eq 20 ]; then
+    if [ "$a_vuoto" -ge 20 ]; then
       echo "Download non riuscito. Rilanciare lo stesso comando per riprendere." >&2
       exit 1
     fi
-    echo "Interrotto, riprendo (tentativo $tentativo)..." >&2
-    sleep 5
+    echo "Interrotto, riprendo..." >&2
+    sleep "${ATTESA:-5}"
   done
 fi
 

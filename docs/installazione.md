@@ -30,6 +30,8 @@ scripts/scarica-zim.sh https://download.kiwix.org/zim/wikipedia/wikipedia_it_med
 
 L'ultima parola è l'argomento, cioè la sottocartella di `ZIM_DIR` in cui va il file. Gli argomenti sono elencati in [argomenti.conf](../argomenti.conf). Un file fuori da queste cartelle non viene visto.
 
+Se il download è lento, aggiungere `.mirrorlist` al link per vedere gli altri server ufficiali e sceglierne uno: `MIRROR=https://mirrors.dotsrc.org/kiwix/zim scripts/scarica-zim.sh ...`. L'impronta SHA-256 si controlla sempre con quella pubblicata da Kiwix.
+
 Lo script controlla lo spazio, riprende i download interrotti e verifica lo SHA-256. I nomi dei file cambiano a ogni aggiornamento: se il link non esiste più, cercare quello nuovo su [download.kiwix.org](https://download.kiwix.org/zim/) o nel [catalogo](https://library.kiwix.org).
 
 Dopo la prova, in ordine di priorità (dimensioni di dicembre 2026):
