@@ -17,6 +17,7 @@ Senza indice di ricerca un archivio si legge in Kiwix, ma il modello non ci trov
 ## Strumenti
 
 - **[Zimi](https://github.com/epheterson/Zimi)**: legge gli stessi ZIM di Kiwix. Promette ricerca unica su tutti gli archivi, mappe, dizionario e un server MCP. Da confrontare con Kiwix e openzim-mcp prima di sostituire qualcosa. La sua guida lo espone a tutta la rete locale: qui va avviato solo su `127.0.0.1`, con `ZIMI_OFFLINE=1` e gli archivi in sola lettura.
+- **Mappa con ricerca per via**: la mappa di Kiwix trova solo le località. [StreetZim](https://streetzim.web.app) pubblica mappe ZIM con un indice che comprende vie e indirizzi, l'Italia pesa 5,6 GB (`streetzim-italy` su Internet Archive). L'alternativa è Organic Maps, che esiste anche per PC su Flathub. Entrambi da provare.
 - **Agente con [LangGraph](https://github.com/langchain-ai/langgraph)**: passaggi fissi (riscrivere la domanda, cercare più nomi, scartare gli articoli fuori tema, controllare le citazioni) per migliorare le domande colloquiali.
 - **Manuali PDF in Conoscenza** di Open WebUI, per far leggere al modello le raccolte `zimgit-*` e `usda-2015`.
 - **[Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad)**: alternativa tutto in uno, riunisce componenti simili, più mappe e corsi. Supporta ufficialmente Ubuntu e Debian, non Fedora.

@@ -95,7 +95,7 @@ Prossimi passi, in ordine:
 - [x] Schede di primo soccorso sotto il 112
 - [ ] **Si riparte da qui:** ricerca migliore in "Chiedi a tutto", che oggi cita l'articolo atteso in [12 domande casuali su 24](docs/valutazione.md#chiedi-a-tutto)
 - [ ] Schede di primo soccorso lette da un medico o da un soccorritore
-- [ ] Mappe provate senza rete
+- [x] Mappe provate senza rete
 - [ ] [Valutazione](docs/valutazione.md) su tutti gli argomenti, con domande estratte a caso
 - [ ] Confronto tra openzim-mcp e [Zimi](docs/da-valutare.md#strumenti)
 - [ ] Manuali PDF consultabili dall'AI
