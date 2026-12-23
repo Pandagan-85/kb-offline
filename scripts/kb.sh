@@ -85,10 +85,16 @@ avvia() {
 }
 
 ferma() {
-  podman-compose stop
-  systemctl --user stop 'openzim-mcp@*'
+  # Un errore non deve lasciare accesi gli altri servizi
+  local errori=""
+  podman-compose stop || errori="$errori container"
+  systemctl --user stop 'openzim-mcp@*' || errori="$errori openzim-mcp"
   if systemctl is-active --quiet ollama; then
-    systemctl stop ollama
+    systemctl stop ollama || errori="$errori ollama"
+  fi
+  if [ -n "$errori" ]; then
+    echo "Non si sono fermati:$errori" >&2
+    return 1
   fi
 }
 

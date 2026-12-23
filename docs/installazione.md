@@ -92,12 +92,12 @@ sudo cp ollama/override.conf /etc/systemd/system/ollama.service.d/override.conf
 sudo systemctl daemon-reload
 sudo systemctl disable ollama   # l'installer lo abilita al boot
 sudo systemctl restart ollama
-ollama pull qwen3.5:4b
+ollama pull qwen3.5:9b   # quello usato dagli assistenti
 ```
 
 | Memoria GPU | Modello |
 | --- | --- |
-| 8 GB | `qwen3.5:9b`, oppure `qwen3.5:4b` per consumare meno |
+| 8 GB | `qwen3.5:9b`, oppure `qwen3.5:4b` per consumare meno, cambiandolo anche come spiegato al passo 5 |
 | 16 GB | `gemma4:12b` o `gpt-oss:20b` |
 | 24 GB | `gemma4:26b` o `qwen3.8:27b` |
 

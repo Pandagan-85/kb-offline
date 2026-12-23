@@ -6,13 +6,15 @@ Uso: python3 prove/valuta.py [--modello qwen3.5:9b] [--id 1,9,18] [--argomento s
 Il controllo automatico guarda solo le fonti:
 - cercato: il modello ha usato lo strumento
 - trovato: l'articolo atteso compare nei risultati della ricerca
-- citato: l'articolo è stato trovato e il suo titolo compare nella risposta
+- citato: l'articolo è stato trovato e il suo titolo compare in un link o in una riga
+  dedicata alle fonti, non solo nel testo
 Se la risposta è giusta va letto a mano nel file dei risultati.
 """
 import argparse
 import json
 import re
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -82,6 +84,13 @@ def contiene(testo, titoli):
     return any(norma(t) in norma(testo) for t in titoli)
 
 
+def fonti(risposta):
+    """Testo e indirizzo dei link, più le righe che iniziano con "Fonte", "Fonti" o "Articolo"."""
+    link = re.findall(r"\[([^\]]+)\]\(([^)\s]+)", risposta)
+    righe = re.findall(r"(?mi)^\W*(?:font[ei]|articol[oi])\b.*(?:\n\s*(?:[-*]|\d+\.).*)*", risposta)
+    return "\n".join([f"{t} {urllib.parse.unquote(u)}" for t, u in link] + righe)
+
+
 def titoli_trovati(testo):
     """Titoli degli articoli nei risultati, nei vari formati di openzim-mcp."""
     titoli = re.findall(r"\[cite: [^/\]]+/([^#\]]+)", testo)
@@ -131,7 +140,7 @@ def main():
         if d["articoli"]:
             titoli = titoli_trovati("\n".join(x["esito"] for x in ricerche))
             r["trovato"] = any(norma(t) in titoli for t in d["articoli"])
-            r["citato"] = r["trovato"] and contiene(risposta, d["articoli"])
+            r["citato"] = r["trovato"] and contiene(fonti(risposta), d["articoli"])
         risultati.append(r)
         segni = " ".join(f"{k}={'sì' if r[k] else 'NO'}" for k in ("cercato", "trovato", "citato") if k in r)
         print(f"{d['id']:>2} {d['tipo']:<14} {segni} {r['secondi']}s  {d['domanda']}", flush=True)

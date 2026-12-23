@@ -18,7 +18,7 @@ Le domande sono in [prove/domande.json](../prove/domande.json), ognuna con l'art
 | --- | --- |
 | Cercato | Il modello ha usato la ricerca invece di rispondere a memoria |
 | Trovato | L'articolo atteso è tra i risultati |
-| Citato | L'articolo è stato trovato e la risposta ne riporta il titolo |
+| Citato | L'articolo è stato trovato e compare in un link o in una riga dedicata alle fonti |
 
 Nessuno di questi voti dice se la risposta è **corretta**: per quello va letta.
 
@@ -26,13 +26,14 @@ Nessuno di questi voti dice se la risposta è **corretta**: per quello va letta.
 
 Dicembre 2026, assistente Salute, `qwen3.5:9b`, un solo giro per prova.
 
-| Domande | Citato, prompt precedente | Citato, prompt attuale |
+| Domande | Trovato | Citato |
 | --- | --- | --- |
-| Precise, già note | 6 su 8 | 7 su 8 |
-| Colloquiali, già note | 5 su 9 | 8 su 9 |
-| Colloquiali, nuove | 3 su 12 | 8 su 12 |
+| Precise, già note | 8 su 8 | 6 su 8 |
+| Colloquiali, già note | 8 su 9 | 7 su 9 |
 
-La riga più affidabile è l'ultima: le altre domande sono state guardate mentre si correggeva il prompt. Le dodici nuove non sono ancora nella repo.
+Queste domande sono state guardate mentre si correggeva il prompt, quindi i numeri sono ottimisti.
+
+> I valori pubblicati prima erano più alti, 7 su 8 e 8 su 9: il voto contava anche il titolo nominato nel testo, senza una vera fonte. Con quel voto, su dodici domande colloquiali nuove, il prompt attuale era passato da 3 a 8.
 
 La regola sul 112 è stata cambiata durante queste prove, e le dodici domande nuove non sono state ripetute dopo. Provata a parte: sei emergenze su sei iniziano con l'invito a chiamarlo, ma compare anche in tre casi non urgenti su quattro.
 
