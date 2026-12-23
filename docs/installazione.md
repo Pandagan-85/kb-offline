@@ -47,7 +47,7 @@ Dopo la prova, in ordine di priorità (dimensioni di dicembre 2026):
 | `cucina` | Ricette, in inglese | `based.cooking_en_all`, `foss.cooking_en_all`, `publicdomainrecipes.com_en_all` | 70 MB |
 | `emergenza` | ScoutWiki in italiano | `scoutwiki.org_it_all_maxi` | 20 MB |
 | `viaggi` | Wikivoyage in italiano | `wikivoyage_it_all_maxi` | 0,6 GB |
-| `viaggi` | Mappa OpenStreetMap d'Europa, solo in Kiwix | `maps_en_europe` | 25 GB |
+| `viaggi` | Mappa OpenStreetMap d'Europa, solo in Kiwix. La ricerca trova le località, non le vie | `maps_en_europe` | 25 GB |
 | `viaggi` | In alternativa, solo l'Italia | `maps_en_italy` | 2,5 GB |
 | `libri` | Progetto Gutenberg in italiano | `gutenberg_it_all` | 0,9 GB |
 | `libri` | Wikibooks in italiano | `wikibooks_it_all_maxi` | 2 GB |
