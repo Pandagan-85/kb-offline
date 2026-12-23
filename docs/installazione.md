@@ -116,7 +116,23 @@ systemctl --user daemon-reload
 scripts/kb.sh start
 ```
 
-Parte un servizio per ogni argomento che ha almeno un archivio. In Open WebUI:
+Parte un servizio per ogni argomento che ha almeno un archivio. Poi, in Open WebUI:
+
+1. Aprire le impostazioni admin, sezione **Functions**, e creare una nuova funzione.
+2. Incollare tutto il contenuto di [funzione_open_webui.py](../agente/funzione_open_webui.py). Nome **Chiedi a tutto**, ID `chiedi_a_tutto`: l'ID deve essere proprio questo. Salvare e accendere l'interruttore.
+3. In **Workspace > Models**, aprire il menu accanto a **+**, scegliere l'importazione e caricare [agente/assistenti.json](../agente/assistenti.json).
+
+Nel menu dei modelli compaiono **Chiedi a tutto**, che sceglie da solo dove cercare, e un assistente per argomento. Usano `qwen3.5:9b`: per cambiarlo, modificare `MODELLO` in [chiedi.py](../agente/chiedi.py) e riavviare Open WebUI.
+
+**Funziona se** la risposta finisce con un elenco di fonti e i link si aprono in Kiwix. La prima può richiedere più di un minuto, perché il modello si deve caricare.
+
+> Se una persona può essere in pericolo, non risponde il modello: compare un testo fisso con il 112. È una protezione in più, non una garanzia.
+
+Se qualcosa non risponde, controllare `scripts/kb.sh status`.
+
+### Alternativa: il modello usa gli strumenti da solo
+
+È la versione precedente. Cita meno fonti, a volte inventa i link e **non ha la protezione** qui sopra. Serve per confronto, o per collegare gli archivi ad altri assistenti.
 
 1. Aprire le impostazioni admin, sezione **Integrations**.
 2. In **Tools**, accanto a **Connectors**, premere **+** e scegliere **MCP**, autenticazione **None**. Aggiungere un collegamento per argomento:
@@ -134,15 +150,13 @@ Parte un servizio per ogni argomento che ha almeno un archivio. In Open WebUI:
 | Wikipedia inglese | `inglese` | `http://127.0.0.1:8009/mcp` |
 | Informatica | `informatica` | `http://127.0.0.1:8010/mcp` |
 
-3. In **Workspace > Models**, aprire il menu accanto a **+**, scegliere l'importazione e caricare [assistenti.json](../assistenti.json).
+3. In **Workspace > Models** importare [assistenti.json](../assistenti.json). Ha gli stessi ID di `agente/assistenti.json`: vale l'ultimo importato.
 
 L'ID deve essere quello della tabella, perché gli assistenti lo usano per trovare il proprio strumento. Ogni assistente ha già il prompt, lo strumento acceso, una descrizione e alcune domande di esempio. Il ragionamento (`think`) è spento, perché con Ollama 0.40.25 a volte rovina la chiamata allo strumento e la risposta resta vuota. Usano `qwen3.5:9b`: con un altro modello, cambiare `base_model_id` nel file prima di importarlo.
 
 Per usare un argomento senza assistente, nella chat premere **+** a sinistra del campo di testo e accenderlo in **Strumenti**.
 
-Se un argomento non si collega, controllare `scripts/kb.sh status` e vedere la [documentazione di openzim-mcp](https://cameronrye.github.io/openzim-mcp/docs/).
-
-**Funziona se** il modello cita un articolo presente negli archivi. La prima risposta può richiedere più di un minuto, perché il modello si deve caricare.
+Se un argomento non si collega, vedere la [documentazione di openzim-mcp](https://cameronrye.github.io/openzim-mcp/docs/).
 
 ![Chat in Open WebUI: il modello usa zim_query e cita l'articolo Ipertensione arteriosa](img/chat-archivi-offline.png)
 

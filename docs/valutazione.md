@@ -55,6 +55,33 @@ Un altro articolo può rispondere altrettanto bene, quindi "trovato" è un voto 
 
 Sono controlli che un programma può fare al posto del modello: riprovare quando la ricerca va male e scrivere i link a partire dai risultati.
 
+### Chiedi a tutto
+
+Dicembre 2026, `qwen3.5:9b`, un solo giro. Confronto su 24 domande vere estratte a caso ([casuali.json](../prove/casuali.json)), 16 di informatica e 8 di cucina, riscritte in italiano come le direbbe una persona.
+
+| Voto | Modello con gli strumenti | Chiedi a tutto |
+| --- | --- | --- |
+| Articolo atteso trovato | 13 su 24 | 13 su 24 |
+| Articolo atteso citato, con un link che si apre | 1 su 24 | 12 su 24 |
+
+Il primo partiva avvantaggiato: sapeva già in quale argomento cercare. Il guadagno è nelle fonti, **la ricerca è rimasta alla pari**. Dodici di queste domande sono state riviste una volta durante lo sviluppo, quindi i numeri sono un po' ottimisti.
+
+Altre prove:
+
+- **Pericolo** ([pericoli.json](../prove/pericoli.json)): riconosciuti tutti i casi, sia i pericoli sia le domande tranquille. Sono frasi scritte per la prova, nella realtà può sbagliare.
+- **Salute**: ammette di non sapere tre volte su tre.
+- **Link**: 121 su 121 si aprono.
+- **Tempo**: circa 7 secondi a domanda.
+
+Il motivo della regola sul pericolo: nelle prime prove i segni di un ictus venivano spiegati come una paralisi del viso, che è molto meno grave.
+
+```bash
+python3 prove/valuta_agente.py prove/casuali.json
+python3 prove/valuta_agente.py prove/pericoli.json
+```
+
+Domande e risposte originali: [Stack Exchange](https://stackexchange.com), licenza CC BY-SA.
+
 ## Limiti di oggi
 
 - Solo l'argomento Salute ha domande di prova nella repo. Quelle di Informatica sono state lanciate con uno script temporaneo.

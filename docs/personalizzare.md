@@ -6,12 +6,25 @@ Come aggiungere archivi, argomenti e assistenti, e cosa cambia tra Kiwix e Zimi.
 
 ```text
 Open WebUI (chat)
-  └─ assistente      prompt + modello + uno strumento       assistenti.json
-       └─ strumento  un servizio openzim-mcp, una porta     argomenti.conf
-            └─ cartella dell'argomento, con i suoi ZIM      ZIM_DIR/nome
+  └─ assistente          nome, esempi, argomento          agente/assistenti.json
+       └─ funzione       collega la chat al programma     agente/funzione_open_webui.py
+            └─ programma pericolo, scelta, ricerca, link  agente/chiedi.py
+                 └─ un servizio openzim-mcp per argomento argomenti.conf
+                      └─ cartella con i suoi ZIM          ZIM_DIR/nome
 
 Kiwix legge le stesse cartelle e apre gli articoli citati nelle risposte.
 ```
+
+### Cosa fa il programma
+
+1. **Pericolo.** Se una persona può essere in pericolo si ferma qui: testo fisso, niente modello.
+2. **Argomento.** Quello dell'assistente, oppure con "Chiedi a tutto" il più adatto e uno di riserva.
+3. **Ricerca.** Il modello propone tre ricerche. Se esiste un articolo con quel titolo esatto, si apre direttamente.
+4. **Scelta.** Il modello scarta gli articoli fuori tema. Se non ne resta nessuno si passa alla riserva.
+5. **Risposta.** Il modello legge gli articoli e scrive, con i numeri delle fonti. Senza fonti la risposta non viene mostrata.
+6. **Link.** Li scrive il programma.
+
+Dopo una modifica ad `agente/chiedi.py`, ad `argomenti.conf` o a una descrizione basta `podman restart kb-webui`.
 
 Un solo nome tiene insieme tutto. Per l'argomento `salute`: la cartella è `ZIM_DIR/salute`, il servizio `openzim-mcp@salute`, l'ID del collegamento in Open WebUI `salute`, l'assistente `kb-salute`.
 
@@ -43,10 +56,13 @@ L'esempio crea `giardino`.
 
 2. Scaricare almeno un archivio con `giardino` come ultima parola.
 3. Avviare con `scripts/kb.sh start` e controllare che compaia `OK Argomento giardino`. Il servizio non va creato a mano: `openzim-mcp@.service` vale per tutti.
-4. In Open WebUI, impostazioni admin, **Integrations**, aggiungere un collegamento MCP: ID `giardino`, URL `http://127.0.0.1:8011/mcp`, autenticazione **None**.
-5. Creare l'assistente, come sotto.
+4. Il collegamento MCP in Open WebUI serve solo per l'alternativa senza programma.
+5. In `LINGUE`, dentro `agente/chiedi.py`, indicare la lingua degli archivi se non è l'italiano.
+6. Creare l'assistente: in `agente/assistenti.json` copiarne uno, cambiare `id`, `name`, `argomento: ...`, descrizione ed esempi. Va aggiunto anche in `assistenti.json`, da cui il programma legge le descrizioni.
 
-## Creare un assistente
+## Assistenti senza il programma
+
+Questa parte riguarda `assistenti.json`, l'alternativa in cui è il modello a usare gli strumenti.
 
 Copiare in `assistenti.json` un assistente simile e cambiare questi campi:
 

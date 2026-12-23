@@ -23,7 +23,9 @@ Senza indice di ricerca un archivio si legge in Kiwix, ma il modello non ci trov
 
 ## Evoluzione: un assistente che sceglie l'argomento
 
-Oggi l'argomento si sceglie a mano dal menu. L'idea è aggiungere un assistente **Chiedi a tutto**, accanto a quelli per argomento, che decide da solo dove cercare:
+> **Costruito**: vedi [personalizzare](personalizzare.md#cosa-fa-il-programma) e i [risultati](valutazione.md#chiedi-a-tutto). Qui resta il ragionamento da cui è partito. Non serve LangGraph: i passaggi sono pochi e in fila.
+
+All'inizio l'argomento si sceglieva a mano dal menu. L'idea era aggiungere un assistente **Chiedi a tutto**, accanto a quelli per argomento, che decide da solo dove cercare:
 
 ```text
 domanda

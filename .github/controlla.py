@@ -7,7 +7,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 errori = []
 
-for file in RADICE.glob("prove/*.py"):
+for file in [*RADICE.glob("prove/*.py"), *RADICE.glob("agente/*.py")]:
     try:
         compile(file.read_text(), str(file), "exec")
     except SyntaxError as e:
@@ -42,6 +42,17 @@ for nome in argomenti:
         if testo not in a["params"]["system"]:
             errori.append(f"assistenti.json: manca '{testo}' nel prompt di kb-{nome}")
 errori += [f"assistenti.json: {i} non ha un argomento" for i in assistenti]
+
+# Gli assistenti che passano dal programma devono avere le stesse voci degli altri
+diretti = {a["id"]: a for a in json.loads((RADICE / "assistenti.json").read_text())}
+agente = {a["id"]: a for a in json.loads((RADICE / "agente/assistenti.json").read_text())}
+if diretti.keys() != agente.keys():
+    errori.append("agente/assistenti.json: assistenti diversi da quelli di assistenti.json")
+for i, a in agente.items():
+    if a["base_model_id"] != "chiedi_a_tutto" or a["params"] != {"system": f"argomento: {i[3:]}"}:
+        errori.append(f"agente/assistenti.json: configurazione sbagliata in {i}")
+    if i in diretti and a["meta"]["description"] != diretti[i]["meta"]["description"]:
+        errori.append(f"agente/assistenti.json: descrizione diversa in {i}")
 
 
 def ancore(file):

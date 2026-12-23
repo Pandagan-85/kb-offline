@@ -8,7 +8,7 @@ Wikipedia, manuali e un'AI locale che li consulta, senza Internet. Pensato per F
 
 - **Leggere** enciclopedia, guide, ricette, libri e mappe dal browser, senza rete.
 - **Chiedere** a un'AI che gira sul PC: cerca negli archivi, risponde in italiano e cita gli articoli.
-- **Scegliere l'argomento**: un assistente per tema, già pronto da importare, che cerca solo nei propri archivi.
+- **Chiedere a tutto**: l'assistente sceglie da solo dove cercare. Oppure se ne usa uno per tema, già pronto da importare.
 - **Accendere solo ciò che serve**, con un comando, e spegnere tutto quando si è finito.
 - **Misurare la qualità** delle risposte con venti domande di prova.
 
@@ -44,7 +44,7 @@ Dopo l'[installazione](docs/installazione.md):
 ~/kb/scripts/kb.sh stop                  # ferma tutto
 ```
 
-Nella chat basta scegliere l'assistente dal menu dei modelli: Salute, Cucina, Casa e così via. Ognuno cerca solo nei propri archivi e cita gli articoli con un link alla copia locale in Kiwix. Kiwix mostra sempre tutti gli archivi.
+Nella chat basta scegliere dal menu dei modelli **Chiedi a tutto**, oppure un argomento: Salute, Cucina, Casa e così via. Ognuno cita gli articoli con un link alla copia locale in Kiwix. Kiwix mostra sempre tutti gli archivi.
 
 Per consultare enciclopedia, dizionari, libri e mappe **senza AI** basta aprire Kiwix su <http://localhost:8090>: non servono né il modello né la GPU.
 
@@ -89,7 +89,8 @@ Prossimi passi:
 
 - [x] Archivi divisi per argomento, con un assistente ciascuno
 - [x] Prime venti domande di prova, su Salute
-- [ ] Download completi: Wikipedia in italiano e in inglese, Wikizionario inglese, mappa d'Europa
+- [x] "Chiedi a tutto", che sceglie da solo l'argomento
+- [x] Download completi: Wikipedia in italiano e in inglese, Wikizionario inglese, mappa d'Europa
 - [ ] Mappe provate senza rete
 - [ ] [Valutazione](docs/valutazione.md) su tutti gli argomenti, con domande estratte a caso
 - [ ] Confronto tra openzim-mcp e Zimi, poi scelta se costruire un [agente](docs/da-valutare.md#strumenti)
