@@ -36,7 +36,9 @@ Un blocco alla volta, in ordine. Dopo il blocco 3 gli archivi si consultano già
 - [x] Prova offline (passo 6 dell'installazione)
 - [ ] Manuali PDF in **Conoscenza** di Open WebUI, per farli leggere al modello
 - [ ] Domande di prova su tutti gli argomenti: vedi [valutazione](valutazione.md)
-- [ ] Scelta tra Zimi, un agente su misura o nessuno dei due: vedi [da valutare](da-valutare.md)
+- [x] Agente su misura, "Chiedi a tutto": vedi [personalizzare](personalizzare.md#cosa-fa-il-programma)
+- [ ] Ricerca migliore: oggi è il punto debole, vedi [valutazione](valutazione.md#chiedi-a-tutto)
+- [ ] Confronto tra openzim-mcp e Zimi: vedi [da valutare](da-valutare.md#strumenti)
 
 **Finito quando** il modello cita un articolo vero con la rete staccata.
 
